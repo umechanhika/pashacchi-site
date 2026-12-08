@@ -37,7 +37,7 @@ jobs:
             if [ -z "$reason" ]; then
               case "$name" in
                 CNAME|robots.txt|sitemap.xml) ;;
-                *.html|*.css|*.js|*.png|*.webp|*.jpg|*.jpeg|*.svg|*.ico|*.woff2) ;;
+                *.html|*.css|*.js|*.png|*.webp|*.jpg|*.jpeg|*.svg|*.ico|*.woff2|*.mp4) ;;
                 *) reason="配信物として許可していない名前・拡張子";;
               esac
             fi
