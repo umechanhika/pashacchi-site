@@ -1,19 +1,65 @@
 // アクセス解析（Google アナリティクス 4 と Microsoft Clarity）と Cookie の同意バナー。
 // ID はこのファイルだけで管理し、各ページは <script async src="analytics.js"> で読み込む。
-// 訪問者がバナーで同意するまで、解析のスクリプトは一切読み込まない。
-// 選んだ内容は localStorage の "cookie-consent" に "accepted" / "rejected" で残す。
-// 手元の確認（127.0.0.1 など）や GitHub Pages の既定ドメインでは、バナーは出るが計測はしない。
 // ストアのボタン（data-store と data-position を付けた <a>）のクリックは GA の store_click イベントで送る。
-(function () {
+//
+// 同意の扱いは、訪問者が今いる地域で分ける。地域は geo.pashacchi.com に問い合わせる
+// （Cloudflare Worker。コードは cloudflare/geo/、仕組みは docs/site.md の「アクセス解析」）。
+// - EEA・英国・スイス: 同意バナーを出し、「同意する」を選ぶまで解析のスクリプトは一切読み込まない。
+// - それ以外: プライバシーポリシーで公表したうえで、GA4 と Clarity を最初から読み込む。
+//   フッターの「Cookie の設定」から「同意しない」を選べば両方止められる。
+// - 地域が分からないとき（問い合わせの失敗、不明な国コード）: 同意を求める側に倒す。
+// 選んだ内容は localStorage の "cookie-consent" に "accepted" / "rejected" で残す。
+// 国コードは同じタブの間だけ sessionStorage の "geo-country" に持ち、ページを移るたびに問い合わせない。
+// 手元の確認（127.0.0.1 など）や GitHub Pages の既定ドメインでは、地域を問い合わせずバナーを出し、計測はしない。
+
+// 地域の判定。ブラウザでは window.pashacchiConsent、Node のテストでは module.exports から使う。
+var pashacchiConsent = (function () {
+  // GDPR と同等の規律が及ぶ地域。EEA（EU 27 か国とアイスランド・リヒテンシュタイン・ノルウェー）、英国、スイス
+  var CONSENT_COUNTRIES = [
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT",
+    "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+    "IS", "LI", "NO",
+    "GB", "CH"
+  ];
+
+  // 国コードが分からなければ同意を求める。"XX" は Cloudflare の「不明」
+  function regionNeedsConsent(country) {
+    if (typeof country !== "string" || !/^[A-Z]{2}$/.test(country) || country === "XX") return true;
+    return CONSENT_COUNTRIES.indexOf(country) !== -1;
+  }
+
+  // geo.pashacchi.com の応答本文から国コードを取り出す。形が違えば null
+  function parseGeoResponse(text) {
+    var body;
+    try { body = JSON.parse(text); } catch (e) { return null; }
+    if (!body || typeof body.country !== "string" || !/^[A-Z]{2}$/.test(body.country)) return null;
+    return body.country;
+  }
+
+  return {
+    CONSENT_COUNTRIES: CONSENT_COUNTRIES,
+    regionNeedsConsent: regionNeedsConsent,
+    parseGeoResponse: parseGeoResponse
+  };
+})();
+
+if (typeof module === "object" && module && module.exports) {
+  module.exports = pashacchiConsent;
+} else (function () {
   var GA_MEASUREMENT_ID = "G-RY7BQSZDJY";
   // Clarity は空にすると読み込まない。
   var CLARITY_PROJECT_ID = "z0cuykfz1g";
 
+  var GEO_URL = "https://geo.pashacchi.com/";
+  var GEO_TIMEOUT_MS = 3000;
+  var GEO_STORAGE_KEY = "geo-country";
+
   var STORAGE_KEY = "cookie-consent";
   var lang = document.documentElement.lang === "ja" ? "ja" : "en";
+  var isProduction = location.hostname === "pashacchi.com";
 
   // ストアのボタンのクリックを GA に送る。遷移は止めない。
-  // 同意前は gtag が無いので何も送らない。
+  // GA を読み込む前は gtag が無いので何も送らない。
   document.addEventListener("click", function (ev) {
     var link = ev.target.closest("a[data-store]");
     if (!link || typeof window.gtag !== "function") return;
@@ -46,10 +92,18 @@
     try { localStorage.setItem(STORAGE_KEY, value); } catch (e) {}
   }
 
-  function loadAnalytics() {
-    if (location.hostname !== "pashacchi.com") return;
+  var gaLoaded = false;
+  var clarityLoaded = false;
 
-    // Google アナリティクス 4（gtag.js）
+  function loadAnalytics() {
+    loadGoogleAnalytics();
+    loadClarity();
+  }
+
+  // Google アナリティクス 4（gtag.js）
+  function loadGoogleAnalytics() {
+    if (gaLoaded || !isProduction) return;
+    gaLoaded = true;
     var ga = document.createElement("script");
     ga.async = true;
     ga.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_MEASUREMENT_ID;
@@ -59,9 +113,12 @@
     window.gtag = gtag;
     gtag("js", new Date());
     gtag("config", GA_MEASUREMENT_ID);
+  }
 
-    // Microsoft Clarity
-    if (!CLARITY_PROJECT_ID) return;
+  // Microsoft Clarity
+  function loadClarity() {
+    if (clarityLoaded || !isProduction || !CLARITY_PROJECT_ID) return;
+    clarityLoaded = true;
     window.clarity = window.clarity || function () {
       (window.clarity.q = window.clarity.q || []).push(arguments);
     };
@@ -69,6 +126,33 @@
     cl.async = true;
     cl.src = "https://www.clarity.ms/tag/" + CLARITY_PROJECT_ID;
     document.head.appendChild(cl);
+  }
+
+  // 訪問者のいる国を求める。分かれば onCountry(国コード)、分からなければ onUnknown()
+  function resolveCountry(onCountry, onUnknown) {
+    var cached = null;
+    try { cached = sessionStorage.getItem(GEO_STORAGE_KEY); } catch (e) {}
+    if (cached && /^[A-Z]{2}$/.test(cached)) { onCountry(cached); return; }
+    if (typeof fetch !== "function" || typeof AbortController !== "function") { onUnknown(); return; }
+
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, GEO_TIMEOUT_MS);
+    fetch(GEO_URL, { signal: controller.signal, credentials: "omit", cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("geo: HTTP " + res.status);
+        return res.text();
+      })
+      .then(function (body) {
+        clearTimeout(timer);
+        var country = pashacchiConsent.parseGeoResponse(body);
+        if (!country) throw new Error("geo: unexpected body");
+        try { sessionStorage.setItem(GEO_STORAGE_KEY, country); } catch (e) {}
+        onCountry(country);
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        onUnknown();
+      });
   }
 
   // 同意を取り消したとき、解析が置いた Cookie を消し、読み込み済みのスクリプトを止めるためにページを読み直す
@@ -119,15 +203,12 @@
     banner = null;
   }
 
-  var analyticsLoaded = false;
   function choose(value) {
-    var before = readChoice();
     saveChoice(value);
     hideBanner();
-    if (value === "accepted" && !analyticsLoaded) {
-      analyticsLoaded = true;
+    if (value === "accepted") {
       loadAnalytics();
-    } else if (value === "rejected" && before === "accepted") {
+    } else if (value === "rejected" && (gaLoaded || clarityLoaded)) {
       clearAnalyticsCookies();
       location.reload();
     }
@@ -136,10 +217,20 @@
   function init() {
     var choice = readChoice();
     if (choice === "accepted") {
-      analyticsLoaded = true;
       loadAnalytics();
-    } else if (choice !== "rejected") {
+    } else if (choice === "rejected") {
+      // 何も読み込まない
+    } else if (!isProduction) {
+      // 手元では地域を問い合わせない。バナーは出るが、計測はしない
       showBanner();
+    } else {
+      resolveCountry(function (country) {
+        if (pashacchiConsent.regionNeedsConsent(country)) {
+          showBanner();
+        } else {
+          loadAnalytics();
+        }
+      }, showBanner);
     }
     // フッターの「Cookie の設定」から選び直せるようにする
     document.querySelectorAll("[data-cookie-settings]").forEach(function (a) {

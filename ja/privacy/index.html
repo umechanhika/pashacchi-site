@@ -11,6 +11,7 @@
   <link rel="alternate" hreflang="x-default" href="https://pashacchi.com/privacy/">
   <link rel="canonical" href="https://pashacchi.com/ja/privacy/">
   <meta name="robots" content="index,follow">
+  <link rel="preconnect" href="https://geo.pashacchi.com">
   <link rel="preload" href="../../assets/fonts/zen-maru-gothic-400-base.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/zen-maru-gothic-700-base.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/zen-maru-gothic-400-ja.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +35,7 @@
   <main class="legal">
     <div class="wrap">
         <h1>パシャっち プライバシーポリシー</h1>
-        <p class="meta">制定日：2026年10月4日<br>改定日：2026年10月27日（3〜5 に iPhone 版の記載を追加）</p>
+        <p class="meta">制定日：2026年10月4日<br>改定日：2026年12月8日（8 を、閲覧している地域ごとの扱いに書き換え）</p>
 
         <div class="summary">
           <p><strong>パシャっちは、写真も個人情報も集めません。</strong>このアプリは通信をしないため、撮った写真や利用状況が開発者に届くことはありません。</p>
@@ -81,7 +82,13 @@
 
         <h2 id="cookies">8. このサイトについて</h2>
         <p>6. はアプリについての記載です。このサイト（pashacchi.com）では、閲覧のされ方を知りサイトを改善するために、Google の Google アナリティクスと Microsoft の Microsoft Clarity を使っています。これらは Cookie などを使って、見たページ、端末やブラウザの種類、おおよその地域、ページのスクロールやタップのしかたといった情報を集めます。集めた情報は Google と Microsoft に送られ、それぞれのポリシー（<a href="https://policies.google.com/privacy?hl=ja" rel="noopener">Google プライバシーポリシー</a>、<a href="https://privacy.microsoft.com/ja-jp/privacystatement" rel="noopener">Microsoft のプライバシーに関する声明</a>）に従って扱われます。</p>
-        <p>これらの仕組みが動くのは、初めて訪れたときに出る Cookie のお知らせで「同意する」を選んだ場合だけです。「同意しない」を選ぶと何も読み込まれず、Cookie も置かれません。選んだ内容はお使いのブラウザに残り、各ページの下の「<a href="#cookies" data-cookie-settings>Cookie の設定</a>」からいつでも変えられます。アプリ本体がこのサイトやこれらのサービスに情報を送ることはありません。</p>
+        <p>これらの仕組みをいつ動かすかは、お使いの端末が今どこにあるかで分けています。ページを開くと、まず当サイトの判定用サーバー（geo.pashacchi.com。Cloudflare 上で動かしています）に接続し、接続元の IP アドレスから国を調べます。返すのは国コードだけで、IP アドレスは保存しません。</p>
+        <ul>
+          <li>欧州経済領域（EEA）、英国、スイスからの閲覧：Cookie のお知らせを出し、「同意する」を選んだ場合だけ両方の仕組みを動かします。「同意しない」を選ぶと何も読み込まず、Cookie も置きません。</li>
+          <li>それ以外（日本を含む）からの閲覧：両方の仕組みが、ページを開いたときから動きます。ページの下の「Cookie の設定」で「同意しない」を選ぶと両方を止め、Cookie を消します。</li>
+          <li>国が分からないとき：欧州経済領域からの閲覧と同じ扱いにし、Cookie のお知らせを出します。</li>
+        </ul>
+        <p>選んだ内容はお使いのブラウザに残り、各ページの下の「<a href="#cookies" data-cookie-settings>Cookie の設定</a>」からいつでも変えられます。アプリ本体がこのサイトやこれらのサービスに情報を送ることはありません。</p>
         <p>紹介ページの動画は YouTube（Google）に置いてあり、再生ボタンを押したときに初めて YouTube から読み込みます。再生すると、お使いの端末から Google に通信が行われ、Google のプライバシーポリシーに従って扱われます。押すまでは、YouTube には何も読み込みません。</p>
 
         <h2>9. このポリシーの変更</h2>
