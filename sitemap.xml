@@ -85,15 +85,29 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/"/>
   </url>
   <url>
+    <loc>https://pashacchi.com/press/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pashacchi.com/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pashacchi.com/press/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/press/"/>
+  </url>
+  <url>
+    <loc>https://pashacchi.com/ja/press/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pashacchi.com/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pashacchi.com/press/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/press/"/>
+  </url>
+  <url>
     <loc>https://pashacchi.com/privacy/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pashacchi.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pashacchi.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/privacy/"/>
   </url>
   <url>
     <loc>https://pashacchi.com/ja/privacy/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pashacchi.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pashacchi.com/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/privacy/"/>
