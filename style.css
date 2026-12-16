@@ -434,16 +434,6 @@ ol {
   text-align: center;
 }
 
-.hero__eyebrow {
-  display: inline-block;
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: var(--coral-soft);
-  color: var(--coral);
-  font-size: 14px;
-  font-weight: 700;
-}
-
 .hero h1 {
   margin: 20px 0 16px;
   font-size: clamp(34px, 7vw, 52px);
@@ -751,6 +741,109 @@ ol {
 @media (min-width: 820px) {
   .steps {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 顔も写る（最初の画面の見出しを、写真の見本 1 枚と書き込みで説明する） */
+
+.face {
+  display: grid;
+  gap: 28px;
+  justify-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.face__photo {
+  position: relative;
+  width: min(320px, 80%);
+}
+
+.face__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.face__pin,
+.face__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--coral);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.face__pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--white);
+  box-shadow: var(--shadow);
+}
+
+/* 1 は外側のカメラの写真の左上、2 は右下の小窓の左上の角（store/tools/compose-hero.py の重ね方） */
+.face__pin--scene {
+  left: 14%;
+  top: 11%;
+}
+
+.face__pin--face {
+  left: 66%;
+  top: 67%;
+}
+
+.face__legend {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.face__legend li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.face__legend strong {
+  display: block;
+  color: var(--ink);
+  font-size: 18px;
+}
+
+.face__legend li > span:last-child {
+  color: var(--ink-soft);
+}
+
+.face__note {
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .face {
+    grid-template-columns: 320px max-content;
+    justify-content: center;
+    align-items: center;
+    column-gap: 56px;
+  }
+
+  .face__photo {
+    width: 100%;
+  }
+
+  .face__note {
+    grid-column: 1 / -1;
   }
 }
 
@@ -1673,10 +1766,10 @@ ol {
 :lang(ja) h2,
 :lang(ja) h3,
 :lang(ja) summary,
-:lang(ja) .hero__eyebrow,
 :lang(ja) .hero__lead,
 :lang(ja) .hero__note,
 :lang(ja) .hero-photos figcaption,
+:lang(ja) .face__note,
 :lang(ja) .section__head p,
 :lang(ja) .plan li,
 :lang(ja) .plan__sub,
