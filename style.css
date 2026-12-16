@@ -468,12 +468,6 @@ ol {
   color: var(--ink-soft);
 }
 
-.hero__shot {
-  position: relative;
-  width: min(320px, 78%);
-  margin: 0 auto;
-}
-
 .blob {
   position: absolute;
   border-radius: 50%;
@@ -498,33 +492,11 @@ ol {
   bottom: -40px;
 }
 
-.sparkle {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  pointer-events: none;
-}
-
 @media (min-width: 820px) {
   .hero {
     padding: 72px 0 40px;
   }
 
-  .hero .wrap {
-    grid-template-columns: 1.15fr 0.85fr;
-  }
-
-  .hero__copy {
-    text-align: left;
-  }
-
-  .hero__actions {
-    align-items: flex-start;
-  }
-
-  .hero__shot {
-    width: min(340px, 100%);
-  }
 }
 
 /* セクション共通 */
@@ -1435,7 +1407,7 @@ ol {
   }
 }
 
-/* ヒーローの端末枠。画面写真は画面部分だけを切り出し、枠は CSS で描く */
+/* 画面写真の端末枠。画面写真は画面部分だけを切り出し、枠は CSS で描く */
 
 .phone {
   padding: 12px;
@@ -1448,26 +1420,97 @@ ol {
   border-radius: 34px;
 }
 
-.hero__shot .phone {
+/* 最初の画面の、2 つのカメラで同時に撮った写真の見本。横一列に並べ、画面の端から端まで流し続ける（site/hero-photos.js）。
+   帯はいつでも指やトラックパッドで横にずらせる。自動の流れはスクリプトが横の位置を進めて作る。
+   スクリプトが動かないときと「動きを減らす」設定では、自動では流れない */
+
+.hero-photos {
+  margin: 36px 0 0;
+}
+
+.hero-photos__stage {
   position: relative;
-  width: min(300px, 100%);
-  margin: 0 auto;
 }
 
-/* 撮影画面のループ動画。画像の真上に重ね、再生が始まってから見せる（site/hero-loop.js） */
+.hero-photos__viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
 
-.hero__loop {
+.hero-photos__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-photos__track {
+  display: flex;
+  gap: var(--hero-photos-gap);
+  width: max-content;
+  padding: 8px 16px 28px;
+  --hero-photos-gap: 16px;
+}
+
+.hero-photos__track img {
+  display: block;
+  width: clamp(220px, 24vw, 300px);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  background: var(--cream-deep);
+  box-shadow: 0 12px 30px rgba(74, 59, 54, 0.14);
+}
+
+/* 止めるボタン。帯の左上に置く。帯と一緒に流れないよう、帯の外側（stage）に置く */
+.hero-photos__pause {
   position: absolute;
-  inset: 12px;
-  width: calc(100% - 24px);
-  height: calc(100% - 24px);
-  border-radius: 34px;
-  object-fit: cover;
-  visibility: hidden;
+  top: 18px;
+  left: 26px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(43, 35, 32, 0.55);
+  color: var(--white);
+  cursor: pointer;
 }
 
-.hero__loop.is-playing {
-  visibility: visible;
+.hero-photos__pause[hidden] {
+  display: none;
+}
+
+.hero-photos__pause:focus-visible {
+  outline: 3px solid var(--mustard);
+  outline-offset: 2px;
+}
+
+.hero-photos__icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.hero-photos__pause[aria-pressed="true"] .hero-photos__icon--pause,
+.hero-photos__pause[aria-pressed="false"] .hero-photos__icon--play {
+  display: none;
+}
+
+.hero-photos figcaption {
+  text-align: center;
+}
+
+.hero-photos__caption {
+  display: block;
+  font-weight: 700;
+}
+
+.hero-photos__note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
 }
 
 .feature--text {
@@ -1633,6 +1676,7 @@ ol {
 :lang(ja) .hero__eyebrow,
 :lang(ja) .hero__lead,
 :lang(ja) .hero__note,
+:lang(ja) .hero-photos figcaption,
 :lang(ja) .section__head p,
 :lang(ja) .plan li,
 :lang(ja) .plan__sub,

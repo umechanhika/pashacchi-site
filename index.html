@@ -167,15 +167,6 @@
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="spark-star" viewBox="0 0 24 24">
-        <path d="M12 2l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z" fill="currentColor" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="spark-heart" viewBox="0 0 24 24">
-        <path d="M12 21s-7.5-4.6-9.3-9.6C1.4 7.7 4 4 7.5 4c2 0 3.5 1.1 4.5 2.6C13 5.1 14.5 4 16.5 4 20 4 22.6 7.7 21.3 11.4 19.5 16.4 12 21 12 21z" fill="currentColor" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="spark-dot" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="7" fill="currentColor" stroke="#fff" stroke-width="1.5"/>
-      </symbol>
       <symbol id="ic-play" viewBox="0 0 24 24">
         <path d="M4 3.5v17c0 .6.7 1 1.2.7l14.3-8.5c.5-.3.5-1 0-1.3L5.2 2.8C4.7 2.5 4 2.9 4 3.5z" fill="currentColor"/>
       </symbol>
@@ -235,15 +226,28 @@
             <p class="hero__note">Free to use · <wbr>No ads · <wbr>Photos stay on your phone</p>
           </div>
         </div>
-        <div class="hero__shot">
-          <svg class="sparkle" style="top:-6px;left:-18px;color:#e9c46a" aria-hidden="true"><use href="#spark-star"/></svg>
-          <svg class="sparkle" style="top:40px;right:-22px;color:#b85a49;width:22px;height:22px" aria-hidden="true"><use href="#spark-heart"/></svg>
-          <svg class="sparkle" style="bottom:30px;left:-24px;color:#bfd4e3;width:20px;height:20px" aria-hidden="true"><use href="#spark-dot"/></svg>
-          <div class="phone">
-            <img src="assets/en/hero-poster.webp" data-loop="assets/en/hero-loop.mp4" alt="The shooting screen. A sandbox shovel is in frame, and a white ring with stars and hearts bursts from where the screen was touched" width="540" height="1000" fetchpriority="high">
-          </div>
-        </div>
       </div>
+      <figure class="hero-photos" data-hero-photos>
+        <div class="hero-photos__stage">
+          <div class="hero-photos__viewport">
+            <div class="hero-photos__track">
+              <img src="assets/hero/photo-1.webp" alt="A photo of a ladybug on a mother's fingertip, taken on the grass. The small window in the bottom-right shows the smiling girl taking it" width="600" height="800" fetchpriority="high">
+              <img src="assets/hero/photo-2.webp" alt="A photo of a ginger cat curled up asleep in a father's crossed legs. The small window in the bottom-right shows the boy taking it" width="600" height="800" decoding="async">
+              <img src="assets/hero/photo-3.webp" alt="A photo of a mother sitting on a picnic blanket and blowing dandelion seeds toward the camera. The small window in the bottom-right shows the smiling boy taking it" width="600" height="800" decoding="async">
+              <img src="assets/hero/photo-6.webp" alt="A photo of a father crouching on a ginkgo-lined path and hiding his face behind a big yellow ginkgo leaf. The small window in the bottom-right shows the boy taking it" width="600" height="800" decoding="async">
+              <img src="assets/hero/photo-4.webp" alt="A photo of a birthday cake held by a mother. The small window in the bottom-right shows the smiling girl taking it" width="600" height="800" decoding="async">
+              <img src="assets/hero/photo-8.webp" alt="A photo of a father crouching at the water's edge, holding out his open palm with small pink shells and a piece of sea glass. The small window in the bottom-right shows the boy in a straw hat taking it" width="600" height="800" decoding="async">
+              <img src="assets/hero/photo-5.webp" alt="A photo looking up at a mother blowing soap bubbles toward the camera against a blue sky. The small window in the bottom-right shows the laughing girl taking it" width="600" height="800" decoding="async">
+              <img src="assets/hero/photo-7.webp" alt="A photo of a mother cooking a heart-shaped pancake in a frying pan, looking down at it with a smile. The small window in the bottom-right shows the girl taking it, laughing with flour on her nose" width="600" height="800" decoding="async">
+            </div>
+          </div>
+          <button class="hero-photos__pause" type="button" aria-pressed="false" aria-label="Pause the photos" data-label-pause="Pause the photos" data-label-play="Play the photos" hidden><svg class="hero-photos__icon hero-photos__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="hero-photos__icon hero-photos__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <figcaption class="wrap">
+          <span class="hero-photos__caption">Your child's face is saved in the corner, too</span>
+          <span class="hero-photos__note">Sample images. Shooting with both cameras at once works on supported phones only</span>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="section" id="why">
@@ -701,7 +705,7 @@
     </div>
   </dialog>
   <script src="store-switch.js"></script>
-  <script src="hero-loop.js"></script>
+  <script src="hero-photos.js"></script>
   <script src="menu.js"></script>
 
 </body>
