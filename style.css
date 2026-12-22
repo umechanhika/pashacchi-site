@@ -1749,6 +1749,22 @@ ol {
   gap: 4px;
 }
 
+/* 読み物ページ（guide/）の本文にはさむ写真。縦長の写真が画面を占めすぎないよう、幅を抑える */
+.legal .photo {
+  max-width: 360px;
+  margin: 20px 0;
+}
+
+.legal .photo img {
+  border-radius: var(--radius-sm);
+}
+
+.legal .photo figcaption {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
 /* 読み物ページ（guide/）のストアのバッジ。段落の中に 2 つ並べ、本文に合わせて左に寄せる */
 .legal .badges {
   justify-content: flex-start;
