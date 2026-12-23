@@ -1132,7 +1132,8 @@ ol {
   margin-top: 8px;
 }
 
-/* 見出し部分は X の投稿だと分かる並び（アイコン・名前・ユーザー名・X のマーク）。全体が元の投稿へのリンク */
+/* 見出し部分は出どころが分かる並び。X の投稿はアイコン・名前・ユーザー名・X のマークで、全体が元の投稿へのリンク。
+   App Store のレビューは頭文字の丸・ニックネーム・文字の「App Store」で、全体が App Store のページへのリンク */
 .voice__link {
   display: flex;
   align-items: center;
@@ -1170,12 +1171,39 @@ ol {
   margin-left: auto;
 }
 
+/* App Store のレビューには利用者の画像が無いので、ニックネームの頭文字を丸に入れる */
+.voice__initial {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--coral-soft);
+  font-weight: 700;
+}
+
+/* 出どころ。X のマークと同じ位置に文字で置く（Apple のマークは使わない） */
+.voice__source {
+  flex: none;
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .voice__link:hover .voice__name {
   text-decoration: underline;
 }
 
 .voice__who {
   margin-bottom: 8px;
+  font-weight: 700;
+}
+
+/* App Store のレビューの題名 */
+.voice__title {
   font-weight: 700;
 }
 
