@@ -1799,6 +1799,11 @@ ol {
   margin: 20px 0;
 }
 
+/* 横長の写真。360px では生き物が小さくなるため、広めに見せる */
+.legal .photo--wide {
+  max-width: 560px;
+}
+
 .legal .photo img {
   border-radius: var(--radius-sm);
 }
