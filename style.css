@@ -530,11 +530,6 @@ ol {
   font-size: clamp(26px, 5vw, 36px);
 }
 
-.section__head p {
-  margin-top: 14px;
-  color: var(--ink-soft);
-}
-
 /* 紹介動画。押すまで YouTube を読み込まない（site/video.js） */
 
 .video {
@@ -980,6 +975,12 @@ ol {
   font-size: 15px;
 }
 
+/* 片方の OS だけの細かい条件。本文より小さく後ろに置く */
+.trust__item .trust__note {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
 .trust__link {
   text-align: center;
   margin-top: 28px;
@@ -1092,12 +1093,7 @@ ol {
   font-weight: 400;
 }
 
-.story__title {
-  margin-top: 16px;
-  font-size: 20px;
-}
-
-.story__body h4 {
+.story__body h3 {
   margin: 24px 0 0;
   color: var(--coral);
   font-size: 15px;
@@ -1834,7 +1830,6 @@ ol {
 :lang(ja) .hero__note,
 :lang(ja) .hero-photos figcaption,
 :lang(ja) .face__note,
-:lang(ja) .section__head p,
 :lang(ja) .plan li,
 :lang(ja) .plan__sub,
 :lang(ja) .cta p,
