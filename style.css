@@ -1071,7 +1071,7 @@ ol {
 
 /* キッズカメラとの比較 */
 
-/* 使っている家の体験談。畳まずに全文を見せる */
+/* 作者の体験談（作った理由）。畳まずに全文を見せる */
 
 .story {
   max-width: 760px;
@@ -1111,11 +1111,32 @@ ol {
   text-wrap: pretty;
 }
 
-/* 第三者の声。作者の体験談と同じ箱にして、本文は投稿のまま引用する */
-.voice {
+/* 他の家庭の声。「使い方」の直後に置く。カードを列ごとに上から詰め、高さは文の量なりにして下端はそろえない。
+   声が増えても、カードを足すだけで並ぶ。本文は投稿・レビューのまま、畳まずに全部見せる */
+.voices {
   max-width: 760px;
-  margin: 20px auto 0;
+  margin: 0 auto;
+  column-gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .voices {
+    columns: 2;
+  }
+}
+
+@media (min-width: 960px) {
+  .voices {
+    columns: 3;
+    max-width: none;
+  }
+}
+
+.voice {
+  margin: 0 0 20px;
   padding: 28px;
+  /* 1 枚のカードを列の変わり目で割らない */
+  break-inside: avoid;
   border-radius: var(--radius);
   background: var(--white);
 }
@@ -1214,8 +1235,7 @@ ol {
 }
 
 @media (min-width: 640px) {
-  .story,
-  .voice {
+  .story {
     padding: 40px;
   }
 }
