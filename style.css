@@ -1165,6 +1165,8 @@ ol {
   width: 44px;
   height: 44px;
   border-radius: 50%;
+  /* 背景が透けているアイコンでも、ほかのカードと同じ丸に見せる */
+  background: var(--coral-soft);
 }
 
 .voice__id {
