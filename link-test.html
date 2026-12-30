@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link test | Pashacchi</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    body { margin: 0; padding: 20px 16px 160px; font: 16px/1.5 system-ui, sans-serif; color: #222; background: #fff; }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    p { margin: 0 0 12px; }
+    ol { margin: 0; padding: 0; list-style: none; }
+    li { margin: 0 0 12px; }
+    a.case { display: block; padding: 14px 16px; border: 2px solid #b85a49; border-radius: 12px; color: #7a2f22; font-weight: 700; text-decoration: none; }
+    code { display: block; margin-top: 4px; font: 11px/1.4 ui-monospace, monospace; font-weight: 400; color: #555; word-break: break-all; }
+    pre { margin: 0 0 16px; padding: 12px; border-radius: 8px; background: #f2f2f2; font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>Link test</h1>
+  <p>Temporary page. Tap A to F in order. After each tap, note what opened, then come back.</p>
+  <pre id="env">JavaScript is off</pre>
+  <ol>
+    <li><a class="case" href="https://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dlink-test%26utm_content%3Da">A: https<code>https://play.google.com/store/apps/details?id=...</code></a></li>
+    <li><a class="case" href="market://details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dlink-test%26utm_content%3Db">B: market<code>market://details?id=...</code></a></li>
+    <li><a class="case" href="intent://details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dlink-test%26utm_content%3Dc#Intent;scheme=market;package=com.android.vending;end">C: intent, market, package<code>intent://details?id=...#Intent;scheme=market;package=com.android.vending;end</code></a></li>
+    <li><a class="case" href="intent://details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dlink-test%26utm_content%3Dd#Intent;scheme=market;end">D: intent, market, no package<code>intent://details?id=...#Intent;scheme=market;end</code></a></li>
+    <li><a class="case" href="intent://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dlink-test%26utm_content%3De#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.vending;end">E: intent, https, package<code>intent://play.google.com/store/apps/details?id=...#Intent;scheme=https;action=android.intent.action.VIEW;package=com.android.vending;end</code></a></li>
+    <li><a class="case" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dlink-test%26utm_content%3Df">F: https, new tab<code>https://play.google.com/store/apps/details?id=... target="_blank"</code></a></li>
+  </ol>
+  <script>
+    document.getElementById('env').textContent = [
+      'userAgent: ' + navigator.userAgent,
+      'referrer: ' + (document.referrer || '(none)'),
+      'viewport: ' + innerWidth + ' x ' + innerHeight,
+    ].join('\n');
+  </script>
+</body>
+</html>

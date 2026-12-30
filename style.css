@@ -266,6 +266,19 @@ ol {
     visibility: visible;
     transform: none;
   }
+
+  /* 帯の下へ、帯と同じ地の色を伸ばす。ふだんは画面の外にあって見えない。
+     アプリ内ブラウザ（X など）は、自分の操作ボタンを避けるために下端の帯を持ち上げる。
+     そのとき帯の下にできるすき間から、ページの文字が透けて見えないようにする */
+  .float-cta::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    background: var(--cream);
+  }
 }
 
 .float-cta__inner {
