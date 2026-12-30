@@ -1808,6 +1808,43 @@ summary {
   -webkit-backdrop-filter: blur(3px);
 }
 
+/* ダイアログ（作った理由・メニュー）を開いている間は、裏のページを動かさない。
+   スクロールバーの出る画面では、バーの幅を空けたままにして、開け閉めでページが横にずれないようにする */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+/* 右上のバツ。長い文を送っても見えているよう、ダイアログの上に貼り付ける。下の文は押し下げない */
+.story-dialog__x {
+  position: sticky;
+  top: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 10px 10px -50px auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--coral-soft);
+  cursor: pointer;
+}
+
+/* 開いたときのフォーカスは見出しに置く（読み上げが見出しから始まり、バツに枠が付いたまま開かない）。見出しに枠は出さない */
+#story-title:focus {
+  outline: none;
+}
+
+.story-dialog__x svg {
+  width: 18px;
+  height: 18px;
+}
+
 .story-dialog__inner {
   padding: 28px 20px 20px;
   text-align: center;

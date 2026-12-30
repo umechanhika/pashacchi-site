@@ -39,6 +39,21 @@ var pashacchiVoices = (function () {
     return wrapPosition(pos + SPEED_PX_PER_SEC * ms / 1000, setWidth);
   }
 
+  /* マウスが帯に載っているか。マウスの出入りだけで決め、指やペンの出入りでは変えない。
+     スマホのブラウザは、タップしたときに「載った」ことだけを知らせ、別の場所を触るまで「離れた」を知らせない。
+     指の出入りまで数えると、カードをタップしたあと、ずっと載ったままの扱いになって流れに戻らない。 */
+  function hoverAfter(eventType, pointerType, hovering) {
+    if (pointerType !== 'mouse') return hovering;
+    return eventType === 'pointerenter';
+  }
+
+  /* キーボードで、帯の中のリンクやボタンに入っているか。そのときどきのフォーカスの位置で決める。
+     タップやクリックで入ったフォーカスは数えない（:focus-visible に当たらない）。
+     押したボタンが隠れてもフォーカスが外れた知らせは来ないことがあり、知らせを待つと流れに戻らないため。 */
+  function keyboardFocusInside(viewport, active) {
+    return !!active && active !== viewport && viewport.contains(active) && active.matches(':focus-visible');
+  }
+
   /* 自動で進めてよいか。指が触れている・マウスが載っている・キーボードで中のリンクやボタンに入っている・
      広げて読んでいる声がある、のどれかがあれば進めない。手で動かした直後（RESUME_DELAY_MS 以内）も進めない。 */
   function shouldAdvance(state) {
@@ -187,10 +202,9 @@ var pashacchiVoices = (function () {
     viewport.addEventListener('touchstart', function () { state.touching = true; }, { passive: true });
     viewport.addEventListener('touchend', function () { state.touching = false; lastUserScroll = performance.now(); });
     viewport.addEventListener('touchcancel', function () { state.touching = false; lastUserScroll = performance.now(); });
-    viewport.addEventListener('mouseenter', function () { state.hovering = true; });
-    viewport.addEventListener('mouseleave', function () { state.hovering = false; });
-    viewport.addEventListener('focusin', function () { state.focused = true; });
-    viewport.addEventListener('focusout', function () { state.focused = false; });
+    ['pointerenter', 'pointerleave'].forEach(function (type) {
+      viewport.addEventListener(type, function (e) { state.hovering = hoverAfter(type, e.pointerType, state.hovering); });
+    });
 
     var lastWidth = viewport.clientWidth;
     window.addEventListener('resize', function () {
@@ -204,6 +218,7 @@ var pashacchiVoices = (function () {
       var elapsed = lastFrame === null ? 0 : t - lastFrame;
       lastFrame = t;
       state.sinceUserScrollMs = t - lastUserScroll;
+      state.focused = keyboardFocusInside(viewport, document.activeElement);
       if (shouldAdvance(state)) place(advance(pos, elapsed, setWidth));
       window.requestAnimationFrame(frame);
     }
@@ -216,6 +231,8 @@ var pashacchiVoices = (function () {
     wrapPosition: wrapPosition,
     advance: advance,
     shouldAdvance: shouldAdvance,
+    hoverAfter: hoverAfter,
+    keyboardFocusInside: keyboardFocusInside,
     nextOpenIndex: nextOpenIndex,
     cardView: cardView,
     SPEED_PX_PER_SEC: SPEED_PX_PER_SEC,
