@@ -1828,23 +1828,41 @@ html:has(dialog[open]) {
   scrollbar-gutter: stable;
 }
 
-/* 右上のバツ。長い文を送っても見えているよう、ダイアログの上に貼り付ける。下の文は押し下げない */
-.story-dialog__x {
+/* 上の帯。札とバツを載せて、ダイアログの上に貼り付ける。本文は帯の下を流れるので、バツが字に重ならない */
+.story-dialog__bar {
   position: sticky;
-  top: 10px;
+  top: 0;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin: 10px 10px -50px auto;
+  height: 52px;
+  background: var(--cream);
+}
+
+/* 札は帯の縦の真ん中に置く。字間の分だけ右に余るので、左に同じだけ足して横の真ん中に合わせる */
+.story-dialog__bar .section__label {
+  margin: 0;
+  padding-left: 0.1em;
+  line-height: 1;
+}
+
+/* バツは線だけにして、札と同じ重さにする。押せる範囲は 44px 四方 */
+.story-dialog__x {
+  position: absolute;
+  top: 50%;
+  /* バツの線の右端を、本文の右端（24px）にそろえる */
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 2px var(--coral-soft);
+  background: none;
+  color: var(--coral);
   cursor: pointer;
 }
 
@@ -1854,17 +1872,17 @@ html:has(dialog[open]) {
 }
 
 .story-dialog__x svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .story-dialog__inner {
-  padding: 28px 24px 24px;
+  padding: 0 24px 24px;
   text-align: center;
 }
 
 .story-dialog__inner h2 {
-  margin: 8px 0 20px;
+  margin: 0 0 20px;
   font-size: 24px;
   line-height: 1.5;
 }
