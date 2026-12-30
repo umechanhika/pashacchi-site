@@ -1797,7 +1797,7 @@ summary {
   background: var(--cream);
   color: var(--ink);
   overflow-y: auto;
-  width: min(520px, calc(100% - 56px));
+  width: min(520px, calc(100% - 32px));
   max-height: 68dvh;
   box-shadow: 0 24px 60px rgba(43, 35, 32, 0.28);
 }
@@ -1846,7 +1846,7 @@ html:has(dialog[open]) {
 }
 
 .story-dialog__inner {
-  padding: 28px 20px 20px;
+  padding: 28px 24px 24px;
   text-align: center;
 }
 
@@ -1863,8 +1863,11 @@ html:has(dialog[open]) {
   }
 }
 
+/* ダイアログの中の白い面は、左右の端まで広げる。枠として内側に置くと、余白が重なって本文の幅が狭くなる */
 .story-dialog .story {
-  padding: 22px;
+  margin: 0 -24px;
+  padding: 22px 24px;
+  border-radius: 0;
   text-align: left;
 }
 
