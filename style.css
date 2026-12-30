@@ -1856,6 +1856,13 @@ html:has(dialog[open]) {
   line-height: 1.5;
 }
 
+/* いちばん狭い画面では、見出しの 1 行目（10 字）が入るよう字を小さくする。2 行のまま出すため */
+@media (max-width: 359px) {
+  .story-dialog__inner h2 {
+    font-size: 20px;
+  }
+}
+
 .story-dialog .story {
   padding: 22px;
   text-align: left;
