@@ -1,4 +1,4 @@
-/* 流入元の引き継ぎ。
+/* ストアへのリンクの書き換え。流入元の引き継ぎと、X の Android 版のアプリ内ブラウザ向けの形への書き換え。
 
    このサイトへのリンクに付いた utm_*（utm_source があるときだけ有効）を、
    ページ内のストアへのリンクに書き写す。どのサイトから来てインストールしたかを、
@@ -20,6 +20,16 @@
    - 書き換えた ct が 30 文字を超える入口では、App Store のリンクを書き換えない
      （App Store Connect で付けられる長さの上限）。リンクを作る側が 30 文字に収める。
 
+   X の Android 版のアプリ内ブラウザ（Google Play へのリンク）:
+   - 投稿を開いたまま下に置くブラウザは、https のリンクをそのまま中で開く。着くのは
+     ログインしていない Web 版のストアで、インストールまで進みにくい。
+   - このブラウザでは、リンクを market://details?… の形にして、Play ストアのアプリを開く。
+     実機で 6 つの形を試し、アプリが開いたのはこの形だけだった（2026-12-30、docs/site.md）。
+   - 行き先（id と referrer）は変えない。流入元の引き継ぎのあとに書き換える。
+     utm_* の無い訪問でも書き換える。
+   - 見分けは、ブラウザの名乗りに Android と TwitterAndroid の両方があること。
+     ほかのブラウザでは、HTML に書いた https のリンクのまま。
+
    共通:
    - 受け取った utm_* は sessionStorage に置き、同じタブで言語を切り替えても
      引き継ぐ。タブを閉じれば消える。URL は触らない。アクセス解析（GA など）が
@@ -37,6 +47,7 @@ var pashacchiStoreReferrer = (function () {
   var STORAGE_KEY = 'inbound-utm';
   var SAFE_VALUE = /^[A-Za-z0-9._-]+$/;
   var CAMPAIGN_TOKEN_MAX_LENGTH = 30;
+  var PLAY_DETAILS_PATH = '/store/apps/details';
 
   // 着地 URL のクエリから入口の utm_* を読む。引き継がない訪問では null。
   function readInboundUtm(search) {
@@ -78,6 +89,18 @@ var pashacchiStoreReferrer = (function () {
     return url.toString();
   }
 
+  // X の Android 版のアプリ内ブラウザ（投稿を開いたまま下に置くもの）か
+  function isXAndroidInAppBrowser(userAgent) {
+    return /Android/.test(userAgent) && /TwitterAndroid/.test(userAgent);
+  }
+
+  // Play ストアのアプリを開くリンク。行き先（id と referrer）は変えない
+  function playMarketHref(href) {
+    var url = new URL(href);
+    if (url.pathname !== PLAY_DETAILS_PATH) throw new Error('store-referrer: アプリのページでない Play のリンク: ' + href);
+    return 'market://details' + url.search;
+  }
+
   function load() {
     var fromUrl = readInboundUtm(location.search);
     if (fromUrl) {
@@ -91,10 +114,13 @@ var pashacchiStoreReferrer = (function () {
   function start() {
     try {
       var utm = load();
-      if (!utm) return;
+      var market = isXAndroidInAppBrowser(navigator.userAgent);
       document.querySelectorAll('a[href^="https://play.google.com/"]').forEach(function (link) {
-        link.href = playHref(link.href, utm);
+        var href = utm ? playHref(link.href, utm) : link.href;
+        if (market) href = playMarketHref(href);
+        if (href !== link.href) link.href = href;
       });
+      if (!utm) return;
       document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function (link) {
         link.href = appStoreHref(link.href, utm);
       });
@@ -105,6 +131,8 @@ var pashacchiStoreReferrer = (function () {
   return {
     readInboundUtm: readInboundUtm,
     playHref: playHref,
+    playMarketHref: playMarketHref,
+    isXAndroidInAppBrowser: isXAndroidInAppBrowser,
     campaignToken: campaignToken,
     appStoreHref: appStoreHref,
     CAMPAIGN_TOKEN_MAX_LENGTH: CAMPAIGN_TOKEN_MAX_LENGTH,
