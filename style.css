@@ -78,15 +78,6 @@ ol {
   margin: 0 auto;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
 /* ボタン */
 
 .btn {
@@ -244,6 +235,11 @@ ol {
 
 .float-cta {
   display: none;
+  background: rgba(255, 252, 249, 0.86);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 -10px 32px rgba(74, 59, 54, 0.14);
 }
 
 @media (max-width: 819px) {
@@ -255,13 +251,15 @@ ol {
     bottom: 0;
     z-index: 20;
     padding: 10px 16px max(10px, env(safe-area-inset-bottom));
-    background: rgba(251, 246, 241, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 -6px 24px rgba(74, 59, 54, 0.1);
     visibility: hidden;
     transform: translateY(100%);
     transition: transform 0.2s ease, visibility 0.2s;
+    padding-top: 0;
+    border-top: 0;
+    background: linear-gradient(rgba(251, 246, 241, 0) 0, var(--cream) 22px);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   body:not(:has(.cookie-banner)) .float-cta.is-shown {
@@ -272,41 +270,34 @@ ol {
 
 .float-cta__inner {
   display: grid;
-  gap: 6px;
   max-width: 480px;
   margin: 0 auto;
-}
-
-/* ストアボタンを帯の中央に、メニューを右端に置く。左端にはメニューと同じ幅の空きを取り、ストアボタンが中央からずれないようにする */
-.float-cta__row {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  align-items: center;
   gap: 8px;
 }
 
+/* 帯の中はストアボタン 1 つ。帯の幅いっぱいに置く */
+.float-cta__row {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .float-cta .btn {
-  grid-area: 1 / 2;
-  min-height: 52px;
-  padding: 0 16px;
-  font-size: 16px;
   white-space: nowrap;
-  box-shadow: none;
-}
-
-.float-cta .menu-btn {
-  grid-area: 1 / 3;
-  display: inline-flex;
-  width: 44px;
-  height: 44px;
-}
-
-/* 320px 級の狭い画面では、ストアボタンの文字が 1 行に収まるように、アイコンと英語の「Get it on」「Download on the」を省く */
-@media (max-width: 359px) {
-  .float-cta .btn svg,
-  .float-cta .btn__long {
-    display: none;
-  }
+  grid-area: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  justify-content: center;
+  background: linear-gradient(105deg, #a8483a 0%, #b85a49 45%, #c26a45 100%);
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -2px 0 rgba(74, 30, 20, 0.18),
+    0 10px 22px rgba(184, 90, 73, 0.38);
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 16px;
+  padding: 0 20px;
 }
 
 /* ストアボタンは 3 つあり、store-switch.js が端末に合うものだけを出す。.btn の display より優先させる */
@@ -371,7 +362,9 @@ ol {
 .menu__title {
   margin: 0;
   font-weight: 700;
-  font-size: 18px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.14em;
 }
 
 .menu .menu-btn {
@@ -408,20 +401,13 @@ ol {
   font-size: 15px;
 }
 
-.float-cta__note {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 12px;
-  line-height: 1.5;
-  text-align: center;
-}
-
 /* ヒーロー */
 
 .hero {
   position: relative;
   padding: 48px 0 24px;
   overflow: hidden;
+  padding-top: 28px;
 }
 
 .hero .wrap {
@@ -438,11 +424,7 @@ ol {
   margin: 20px 0 16px;
   font-size: clamp(34px, 7vw, 52px);
   line-height: 1.3;
-}
-
-.hero__lead {
-  font-size: 18px;
-  color: var(--ink-soft);
+  margin-top: 8px;
 }
 
 .hero__actions {
@@ -450,12 +432,7 @@ ol {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  margin-top: 28px;
-}
-
-.hero__note {
-  font-size: 14px;
-  color: var(--ink-soft);
+  margin-top: 20px;
 }
 
 .blob {
@@ -484,7 +461,7 @@ ol {
 
 @media (min-width: 820px) {
   .hero {
-    padding: 72px 0 40px;
+    padding: 56px 0 64px;
   }
 
 }
@@ -528,159 +505,6 @@ ol {
 
 .section__head h2 {
   font-size: clamp(26px, 5vw, 36px);
-}
-
-/* 紹介動画。押すまで YouTube を読み込まない（site/video.js） */
-
-.video {
-  position: relative;
-  max-width: 720px;
-  margin: 0 auto 44px;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--ink);
-  box-shadow: var(--shadow);
-}
-
-.video img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.video button {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  padding: 0;
-  /* 画像の文字を隠さないよう、ボタンの中身は左下に寄せ、下側だけ暗くする */
-  background: linear-gradient(to top, rgba(74, 59, 54, 0.6), rgba(74, 59, 54, 0) 55%);
-  color: var(--white);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  padding: 16px 20px;
-  text-align: left;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
-}
-
-.video__cta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.video button:hover .video__icon {
-  background: var(--coral-dark);
-}
-
-.video__icon {
-  position: relative;
-  flex: none;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--coral);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-}
-
-.video__icon::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-40%, -50%);
-  border-left: 20px solid var(--white);
-  border-top: 12px solid transparent;
-  border-bottom: 12px solid transparent;
-}
-
-
-.video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* 悩み → 解決 */
-
-.pairs {
-  display: grid;
-  gap: 16px;
-}
-
-.pair {
-  /* タグ列と本文列の 2 列。「いままで」「パシャっち」のタグ幅が違っても本文の開始位置が揃うよう、タグは共通の列に置く */
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 12px;
-  padding: 24px;
-  border-radius: var(--radius);
-  background: var(--white);
-}
-
-.pair__before,
-.pair__after {
-  display: contents;
-}
-
-.pair__tag {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 64px;
-  height: 30px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.pair__before .pair__tag {
-  background: var(--cream-deep);
-  color: var(--ink-soft);
-}
-
-.pair__after .pair__tag {
-  background: var(--coral);
-  color: var(--white);
-}
-
-.pair__before p {
-  color: var(--ink-soft);
-}
-
-.pair__after p {
-  font-weight: 700;
-}
-
-@media (min-width: 820px) {
-  .pairs {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  /* 3 列では 1 列が狭いので、タグを本文の上に置いて 1 行を長くする */
-  .pair {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .pair__tag {
-    justify-self: start;
-  }
-
-  .pair__after .pair__tag {
-    margin-top: 12px;
-  }
 }
 
 /* 使い方 */
@@ -739,258 +563,10 @@ ol {
   }
 }
 
-/* 顔も写る（最初の画面の見出しを、写真の見本 1 枚と書き込みで説明する） */
-
-.face {
-  display: grid;
-  gap: 28px;
-  justify-items: center;
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-.face__photo {
-  position: relative;
-  width: min(320px, 80%);
-}
-
-.face__photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-}
-
-.face__pin,
-.face__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--coral);
-  color: var(--white);
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.face__pin {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  border: 2px solid var(--white);
-  box-shadow: var(--shadow);
-}
-
-/* 1 は外側のカメラの写真の左上、2 は右下の小窓の左上の角（store/tools/compose-hero.py の重ね方） */
-.face__pin--scene {
-  left: 14%;
-  top: 11%;
-}
-
-.face__pin--face {
-  left: 66%;
-  top: 67%;
-}
-
-.face__legend {
-  display: grid;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.face__legend li {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-}
-
-.face__legend strong {
-  display: block;
-  color: var(--ink);
-  font-size: 18px;
-}
-
-.face__legend li > span:last-child {
-  color: var(--ink-soft);
-}
-
-.face__note {
-  color: var(--ink-soft);
-  font-size: 13px;
-  text-align: center;
-}
-
-@media (min-width: 640px) {
-  .face {
-    grid-template-columns: 320px max-content;
-    justify-content: center;
-    align-items: center;
-    column-gap: 56px;
-  }
-
-  .face__photo {
-    width: 100%;
-  }
-
-  .face__note {
-    grid-column: 1 / -1;
-  }
-}
-
-/* 特長 */
-
-.features {
-  display: grid;
-  gap: 24px;
-}
-
-.feature {
-  display: grid;
-  gap: 20px;
-  padding: 28px;
-  border-radius: var(--radius);
-  background: var(--white);
-}
-
-.feature__icon {
-  width: 56px;
-  height: 56px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 18px;
-}
-
-.feature__icon svg {
-  width: 30px;
-  height: 30px;
-}
-
-.feature--sage .feature__icon {
-  background: var(--sage-soft);
-}
-
-.feature--sky .feature__icon {
-  background: var(--sky-soft);
-}
-
-.feature--mustard .feature__icon {
-  background: var(--mustard-soft);
-}
-
-.feature--coral .feature__icon {
-  background: var(--coral-soft);
-}
-
-.feature h3 {
-  margin: 14px 0 8px;
-  font-size: 22px;
-}
-
-.feature p {
-  color: var(--ink-soft);
-  font-size: 16px;
-}
-
-.feature > img,
-.feature > .phone {
-  width: min(200px, 60%);
-  margin: 0 auto;
-}
-
-.feature > img {
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-}
-
-.feature > .phone {
-  padding: 8px;
-  border-radius: 30px;
-}
-
-.feature .phone img {
-  border-radius: 22px;
-}
-
-@media (min-width: 640px) {
-  .features {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .feature {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
-
-  .feature--text {
-    grid-template-columns: 1fr;
-  }
-
-  .feature > img,
-  .feature > .phone {
-    width: 150px;
-    margin: 0;
-  }
-
-  /* 特長が奇数個のとき、最後の 1 つは 2 列ぶんに広げて空きを作らない */
-  .feature:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-}
-
-/* 安心 */
-
-.trust {
-  display: grid;
-  gap: 16px;
-}
-
-.trust__item {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 22px 24px;
-  border-radius: var(--radius-sm);
-  background: var(--white);
-}
-
-.trust__item svg {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  margin-top: 4px;
-}
-
-.trust__item h3 {
-  font-size: 18px;
-}
-
-.trust__item p {
-  color: var(--ink-soft);
-  font-size: 15px;
-}
-
-/* 片方の OS だけの細かい条件。本文より小さく後ろに置く */
-.trust__item .trust__note {
-  margin-top: 6px;
-  font-size: 13px;
-}
-
 .trust__link {
   text-align: center;
   margin-top: 28px;
   font-size: 15px;
-}
-
-@media (min-width: 640px) {
-  .trust {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 /* 料金 */
@@ -1014,10 +590,11 @@ ol {
 }
 
 .plan__name {
-  font-size: 15px;
   font-weight: 700;
-  color: var(--ink-soft);
-  letter-spacing: 0.08em;
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 .plan__price {
@@ -1070,9 +647,7 @@ ol {
   }
 }
 
-/* キッズカメラとの比較 */
-
-/* 作者の体験談（作った理由）。畳まずに全文を見せる */
+/* 作者の体験談（作った理由）。声の下のリンクから開くダイアログの中に置く */
 
 .story {
   max-width: 760px;
@@ -1107,32 +682,10 @@ ol {
   text-wrap: pretty;
 }
 
-/* 他の家庭の声。「使い方」の直後に置く。カードを列ごとに上から詰め、高さは文の量なりにして下端はそろえない。
-   声が増えても、カードを足すだけで並ぶ。本文は投稿・レビューのまま、畳まずに全部見せる */
-.voices {
-  max-width: 760px;
-  margin: 0 auto;
-  column-gap: 20px;
-}
-
-@media (min-width: 640px) {
-  .voices {
-    columns: 2;
-  }
-}
-
-@media (min-width: 960px) {
-  .voices {
-    columns: 3;
-    max-width: none;
-  }
-}
-
+/* 他の家庭の声のカード。並べ方は下の .voices-band で決める */
 .voice {
   margin: 0 0 20px;
   padding: 28px;
-  /* 1 枚のカードを列の変わり目で割らない */
-  break-inside: avoid;
   border-radius: var(--radius);
   background: var(--white);
 }
@@ -1280,14 +833,6 @@ ol {
 .compare td.compare__us {
   background: var(--mustard-soft);
   font-weight: 700;
-}
-
-.compare__note {
-  max-width: 760px;
-  margin: 24px auto 0;
-  color: var(--ink-soft);
-  font-size: 15px;
-  text-align: center;
 }
 
 .sr-only {
@@ -1559,148 +1104,6 @@ ol {
   border-radius: 34px;
 }
 
-/* 最初の画面の、2 つのカメラで同時に撮った写真の見本。横一列に並べ、画面の端から端まで流し続ける（site/hero-photos.js）。
-   帯はいつでも指やトラックパッドで横にずらせる。自動の流れはスクリプトが横の位置を進めて作る。
-   スクリプトが動かないときと「動きを減らす」設定では、自動では流れない */
-
-.hero-photos {
-  margin: 36px 0 0;
-}
-
-.hero-photos__stage {
-  position: relative;
-}
-
-.hero-photos__viewport {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-
-.hero-photos__viewport::-webkit-scrollbar {
-  display: none;
-}
-
-.hero-photos__track {
-  display: flex;
-  gap: var(--hero-photos-gap);
-  width: max-content;
-  padding: 8px 16px 28px;
-  --hero-photos-gap: 16px;
-}
-
-.hero-photos__track img {
-  display: block;
-  width: clamp(220px, 24vw, 300px);
-  height: auto;
-  aspect-ratio: 3 / 4;
-  border-radius: 20px;
-  background: var(--cream-deep);
-  box-shadow: 0 12px 30px rgba(74, 59, 54, 0.14);
-}
-
-/* 止めるボタン。帯の左上に置く。帯と一緒に流れないよう、帯の外側（stage）に置く */
-.hero-photos__pause {
-  position: absolute;
-  top: 18px;
-  left: 26px;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(43, 35, 32, 0.55);
-  color: var(--white);
-  cursor: pointer;
-}
-
-.hero-photos__pause[hidden] {
-  display: none;
-}
-
-.hero-photos__pause:focus-visible {
-  outline: 3px solid var(--mustard);
-  outline-offset: 2px;
-}
-
-.hero-photos__icon {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-}
-
-.hero-photos__pause[aria-pressed="true"] .hero-photos__icon--pause,
-.hero-photos__pause[aria-pressed="false"] .hero-photos__icon--play {
-  display: none;
-}
-
-.hero-photos figcaption {
-  text-align: center;
-}
-
-.hero-photos__caption {
-  display: block;
-  font-weight: 700;
-}
-
-.hero-photos__note {
-  display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-
-.feature--text {
-  align-content: start;
-}
-
-/* LP の読み物の一覧。カード全体がリンク。見出しは着地ページの見出しと同じ文言にする */
-
-.guide-cards {
-  display: grid;
-  gap: 12px;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-
-.guide-card {
-  display: block;
-  height: 100%;
-  padding: 20px 24px;
-  border-radius: var(--radius-sm);
-  background: var(--white);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.guide-card:hover h3,
-.guide-card:focus-visible h3 {
-  color: var(--coral);
-  text-decoration: underline;
-}
-
-.guide-card h3 {
-  font-size: 17px;
-}
-
-.guide-card__time {
-  display: block;
-  margin-top: 6px;
-  color: var(--ink-soft);
-  font-size: 14px;
-}
-
-@media (min-width: 640px) {
-  .guide-cards {
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-}
-
 /* ストアの公式バッジ。画像は改変せず、高さだけを決める。
    英語版の Google Play の画像は上下左右に余白を含み、高さ 68px のうち見える部分は 46px ほど。
    App Store の画像は余白を含まないので、見える高さを 46px にそろえ、同じだけ外側を空ける */
@@ -1833,10 +1236,6 @@ ol {
 :lang(ja) h2,
 :lang(ja) h3,
 :lang(ja) summary,
-:lang(ja) .hero__lead,
-:lang(ja) .hero__note,
-:lang(ja) .hero-photos figcaption,
-:lang(ja) .face__note,
 :lang(ja) .plan li,
 :lang(ja) .plan__sub,
 :lang(ja) .cta p,
@@ -1854,19 +1253,14 @@ summary {
   text-wrap: balance;
 }
 
-.hero__lead,
-.pair p,
 .step p,
-.feature p,
-.trust__item p,
 .faq details p,
 .cta p {
   text-wrap: pretty;
 }
 
 .btn,
-.plan__price,
-.pair__tag {
+.plan__price {
   white-space: nowrap;
 }
 
@@ -1874,4 +1268,772 @@ summary {
 
 .nobr {
   white-space: nowrap;
+}
+
+/* ===== 一目で分かる形（2026-12 の作り替え）の部品 ===== */
+
+/* 最初の画面: 1 枚になった写真を止めたまま見せ、どこが何かを 2 つの札で指す */
+.glance {
+  width: min(250px, 64vw);
+  margin: 22px auto 0;
+}
+
+.glance__photo {
+  position: relative;
+}
+
+.glance__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.glance__tag {
+  position: absolute;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 景色の札は、写真の左上の角にかける */
+.glance__tag--scene {
+  top: 14px;
+  left: -18px;
+}
+
+/* 顔の札は、右下の小窓のすぐ上に置き、小窓を指す */
+.glance__tag--face {
+  right: -18px;
+  bottom: 36.5%;
+  background: var(--coral);
+}
+
+.glance__tag--face::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 38px;
+  border: 7px solid transparent;
+  border-top-color: var(--coral);
+  border-bottom: 0;
+}
+
+.glance__note {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (min-width: 820px) {
+
+  .hero__copy {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 88px;
+    align-items: center;
+    max-width: 980px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .hero__copy > * {
+    grid-column: 1;
+  }
+
+  .hero__copy > .glance {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 330px;
+    margin: 0;
+  }
+
+  .hero h1 {
+    align-self: end;
+  }
+
+  .hero__actions {
+    align-items: flex-start;
+    align-self: start;
+  }
+
+  .glance__tag {
+    font-size: 16px;
+  }
+}
+
+/* 使い方: 狭い画面でも、小さなスマホ 3 台を横に並べて 1 画面に収める */
+@media (max-width: 819px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+
+  .step {
+    display: grid;
+    min-width: 0;
+    padding: 0;
+    background: none;
+  }
+
+  /* 絵を上、番号と見出しを下に */
+  .step .phone {
+    order: -1;
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 5px;
+    border-radius: 18px;
+  }
+
+  .step .phone img {
+    border-radius: 13px;
+  }
+
+  .step__num {
+    justify-self: center;
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+
+  .step h3 {
+    margin: 6px -6px 0;
+    font-size: 13px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  /* 日本語の見出しは短いので 1 行に保つ。英語は長いので折り返す */
+  :lang(ja) .step h3 {
+    white-space: nowrap;
+  }
+
+  /* 説明の文は、狭い画面では出さない（読み上げには残す） */
+  .step p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* 台と台のあいだの矢印 */
+  .step + .step::before {
+    content: "";
+    position: absolute;
+    top: 96px;
+    left: -9px;
+    width: 8px;
+    height: 8px;
+    border-top: 2.5px solid var(--coral);
+    border-right: 2.5px solid var(--coral);
+    transform: rotate(45deg);
+  }
+}
+
+/* パシャっちは: 子どもと親に分け、できることを印と 1 行で並べる */
+.match {
+  display: grid;
+  gap: 30px;
+  padding-top: 8px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.match__group {
+  position: relative;
+  padding: 22px 20px 6px;
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+/* 「子どもは」「親は」の札。左に寄せた小さな要素だと印と似るので、カードの上の縁の真ん中にまたがせる */
+.match__who {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding: 3px 20px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: var(--white);
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.match__list {
+  list-style: none;
+  padding: 0;
+}
+
+.match__row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.match__row + .match__row {
+  border-top: 1px solid var(--cream-deep);
+}
+
+.match__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.match__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.match__text {
+  /* 折れるときは、末尾に 1 文字だけ残さず、2 行を近い長さにする */
+  text-wrap: balance;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.match__sub {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+  /* 折れるときは、語の途中ではなく「、」の後ろで折る */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 820px) {
+  .match {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .match__group {
+    padding: 22px 26px 12px;
+  }
+}
+
+/* 使っているご家庭では: 声の中身は 1 字も変えない。横一列に並べて端から端まで流し、指でも送れる（voices.js）。
+   カードは高さをそろえ、収まらない声は下をぼかし、カードを押すと広がる */
+.voices-band {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: -28px;
+}
+
+.voices-band__viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.voices-band__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.voices.voices-band__track {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: max-content;
+  /* 下は、広げたカードの影が切れないだけ空ける */
+  padding: 4px 16px 48px;
+}
+
+.voices-band .voice {
+  flex: none;
+  width: clamp(280px, 80vw, 340px);
+  margin: 0;
+  padding: 20px 22px 30px;
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.voices-band .voice__who {
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: var(--coral);
+}
+
+/* 英語ページの「日本語からの訳」。肩書きのすぐ下に小さく添える */
+.voices-band .voice__note {
+  margin: 0 0 4px;
+  font-size: 12px;
+}
+
+.voices-band .voice__quote {
+  /* たたんだときは 4 行ぶん。広げると 10 行ぶんまで伸び、それより長い声はカードの中で送る */
+  max-height: 112px;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.voices-band__track.is-measuring .voice__quote {
+  transition: none;
+}
+
+.voices-band .voice__quote p {
+  font-size: 16px;
+  line-height: 28px;
+}
+
+.voices-band .voice__quote p + p {
+  margin-top: 0;
+}
+
+/* 収まらない声は、下をぼかして続きがあると分かるようにする */
+.voices-band .voice.is-long:not(.is-open) .voice__quote {
+  -webkit-mask-image: linear-gradient(#000 40%, transparent 96%);
+  mask-image: linear-gradient(#000 40%, transparent 96%);
+}
+
+.voices-band .voice.is-open {
+  box-shadow: 0 18px 40px rgba(74, 59, 54, 0.22);
+}
+
+.voices-band .voice.is-open .voice__quote {
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.voices-band .voice.is-open .voice__link {
+  padding-right: 44px;
+}
+
+/* 広げる丸いボタン。ぼかした文の上に重ねて、カードの下の真ん中に置く */
+.voice__more {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--coral-soft);
+  color: var(--coral-dark);
+  cursor: pointer;
+}
+
+.voice__close {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cream-deep);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.voice__more svg,
+.voice__close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.voice__more[hidden],
+.voice__close[hidden] {
+  display: none;
+}
+
+.voices-band .voice__name {
+  font-size: 15px;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  /* 料金: 2 つの料金を横に並べて、見比べられるようにする */
+  .plans {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .plan {
+    padding: 18px 12px;
+  }
+
+  .plan__name {
+    letter-spacing: 0;
+    font-size: 14px;
+  }
+
+  .plan__price {
+    font-size: 30px;
+  }
+
+  .plan__price small {
+    font-size: 12px;
+  }
+
+  .plan__sub {
+    font-size: 12px;
+  }
+
+  .plan ul {
+    margin-top: 12px;
+    gap: 6px;
+  }
+
+  .plan li {
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .plan li::before {
+    top: 4px;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* 比較: 1 行ごとのカードをやめ、狭い画面でも 3 列の表にする。列の名前は頭に 1 回だけ出す */
+  .compare thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .compare tbody {
+    display: table-row-group;
+  }
+
+  .compare tr {
+    display: table-row;
+  }
+
+  .compare tbody th,
+  .compare td,
+  .compare td.compare__us {
+    display: table-cell;
+    width: auto;
+    padding: 9px 10px;
+    border-top: 1px solid var(--cream-deep);
+    border-radius: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .compare td {
+    background: none;
+  }
+
+  .compare td.compare__us {
+    background: var(--mustard-soft);
+  }
+
+  .compare tbody th {
+    width: 27%;
+    color: var(--ink-soft);
+    font-size: 12px;
+  }
+
+  .compare thead th {
+    padding: 9px 10px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .compare td::before {
+    content: none;
+  }
+}
+
+/* 作った理由: 声の帯のすぐ下のリンクから、ダイアログで読む */
+.story-open {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.story-open button {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.story-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--ink);
+  overflow-y: auto;
+  width: min(520px, calc(100% - 56px));
+  max-height: 68dvh;
+  box-shadow: 0 24px 60px rgba(43, 35, 32, 0.28);
+}
+
+.story-dialog::backdrop {
+  background: rgba(43, 35, 32, 0.4);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.story-dialog__inner {
+  padding: 28px 20px 20px;
+  text-align: center;
+}
+
+.story-dialog__inner h2 {
+  margin: 8px 0 20px;
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.story-dialog .story {
+  padding: 22px;
+  text-align: left;
+}
+
+.story-dialog__close {
+  margin-top: 20px;
+}
+
+/* 特長と安心: 「パシャっちなら」と同じ、印と 1 行の並び。札は付けない */
+.match__group--plain {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 6px 20px;
+}
+
+.match__group--plain .match__icon svg {
+  margin: 0;
+  stroke: currentColor;
+}
+
+:lang(ja) .plan__name {
+  white-space: nowrap;
+}
+
+/* 料金: 2 つのどちらにも当てはまる話は、カードの下に 1 回だけ書く */
+.plans__note {
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ときどきボタンの上を横切る光の筋 */
+.float-cta .btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 光の筋は流しっぱなしにしない。cta-shine.js が決まった場面でだけ 1 回走らせる */
+  .float-cta.is-shining .btn::before {
+    animation: float-cta-shine 0.9s ease-in-out 1;
+  }
+}
+
+@keyframes float-cta-shine {
+  0% { left: -40%; }
+  100% { left: 120%; }
+}
+
+.float-cta__points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.float-cta__points li {
+  display: grid;
+  padding: 0 4px;
+  line-height: 1.4;
+}
+
+.float-cta__points li + li {
+  border-left: 1px solid var(--cream-deep);
+}
+
+.float-cta__points strong {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 320px 級の狭い画面では、3 つの柱の 2 行目を省く */
+@media (max-width: 359px) {
+
+  .float-cta__points strong {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 359px) {
+  :lang(ja) .plan__name {
+    white-space: normal;
+  }
+}
+
+/* 声: 収まらない声は、カード全体が押せる */
+.voices-band .voice.is-long {
+  cursor: pointer;
+}
+
+/* ガイドの一覧のページ: 題と 1 文だけの行を、2 つの組に分けて並べる */
+.guide-index {
+  padding: 40px 0 72px;
+}
+
+.guide-index .wrap {
+  max-width: 640px;
+}
+
+.guide-index h1 {
+  font-size: 28px;
+}
+
+.guide-index h2 {
+  margin: 36px 0 10px;
+  color: var(--coral);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+.guide-rows {
+  margin: 0;
+  padding: 4px 20px;
+  border-radius: var(--radius);
+  background: var(--white);
+  list-style: none;
+}
+
+.guide-rows li + li {
+  border-top: 1px solid var(--cream-deep);
+}
+
+.guide-row {
+  color: var(--ink);
+  text-decoration: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.guide-row h3 {
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.guide-row p {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.guide-row:hover h3,
+.guide-row:focus-visible h3 {
+  color: var(--coral);
+  text-decoration: underline;
+}
+
+.guide-row__thumb {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+.guide-row__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guide-row__thumb svg {
+  width: 34px;
+  height: 34px;
+}
+
+.guide-row__thumb--coral { background: var(--coral-soft); }
+.guide-row__thumb--mustard { background: var(--mustard-soft); }
+.guide-row__thumb--sage { background: var(--sage-soft); }
+.guide-row__thumb--sky { background: var(--sky-soft); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-dialog[open] {
+    animation: story-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .story-dialog[open]::backdrop {
+    animation: story-fade 0.45s ease;
+  }
+
+  .story-dialog.is-closing {
+    animation: story-out 0.25s ease forwards;
+  }
+
+  .story-dialog.is-closing::backdrop {
+    animation: story-fade 0.25s ease reverse forwards;
+  }
+}
+
+@keyframes story-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes story-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+
+@keyframes story-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

@@ -15,6 +15,20 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/guide/camera-roll-cleanup/"/>
   </url>
   <url>
+    <loc>https://pashacchi.com/guide/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pashacchi.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pashacchi.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/guide/"/>
+  </url>
+  <url>
+    <loc>https://pashacchi.com/ja/guide/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pashacchi.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pashacchi.com/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/guide/"/>
+  </url>
+  <url>
     <loc>https://pashacchi.com/guide/kawasui/</loc>
     <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pashacchi.com/guide/kawasui/"/>
@@ -100,14 +114,14 @@
   </url>
   <url>
     <loc>https://pashacchi.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pashacchi.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pashacchi.com/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/"/>
   </url>
   <url>
     <loc>https://pashacchi.com/ja/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pashacchi.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pashacchi.com/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://pashacchi.com/ja/"/>

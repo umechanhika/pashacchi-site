@@ -24,7 +24,6 @@
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
   <script src="store-referrer.js" defer></script>
-  <script src="video.js" defer></script>
   <script async src="analytics.js"></script>
   <script>
     // 初めての訪問で、ブラウザの第一言語が日本語なら日本語ページへ。言語切替リンクで選んだ言語は記憶し、以後は尊重する
@@ -109,6 +108,14 @@
       },
       {
         "@type": "Question",
+        "name": "Are failed shots deleted on their own?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Nothing is deleted without you. Very dark or nearly blank photos are gathered at the bottom of the list."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Where are the photos saved?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -128,7 +135,7 @@
         "name": "Will my phone run out of space?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "There is no limit on how many photos can be taken. When free space runs low, the app stops shooting and takes you to the picking screen."
+          "text": "There is no limit on how many photos can be taken. When free space runs low, the app stops shooting and takes you to the picking screen. For a camera roll that is already full, see Your child filled your camera roll: how to clean up and prevent it."
         }
       },
       {
@@ -148,17 +155,6 @@
         }
       }
     ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoObject",
-    "name": "Pashacchi in 23 seconds",
-    "description": "Your child touches anywhere on the screen to shoot, and you pick which photos to keep. A 23-second look at Pashacchi, a kids' camera app. The screens shown are from the Android version.",
-    "thumbnailUrl": "https://pashacchi.com/assets/ogp-en.png",
-    "uploadDate": "2026-11-17T00:00:00+09:00",
-    "duration": "PT23S",
-    "embedUrl": "https://www.youtube-nocookie.com/embed/lQlp-GtzjRI",
-    "inLanguage": "en"
   }
 ]
   </script>
@@ -180,13 +176,13 @@
         Pashacchi
       </a>
       <nav class="nav" aria-label="On this page">
-        <a href="#why">The problem</a>
+        <a href="#why">About</a>
         <a href="#how">How it works</a>
         <a href="#features">Features</a>
         <a href="#trust">Privacy</a>
         <a href="#price">Pricing</a>
         <a href="#faq">FAQ</a>
-        <a href="#guides">Guides</a>
+        <a href="guide/">Guides</a>
       </nav>
       <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <a class="btn btn--small" data-os="android" hidden data-store="google_play" data-position="header" href="https://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dpashacchi-site%26utm_medium%3Dwebsite%26utm_campaign%3Dlanding%26utm_content%3Den-header">
@@ -209,9 +205,14 @@
       <div class="wrap">
         <div class="hero__copy">
           <h1>The kids' camera that captures<br>your child's face, too.</h1>
-          <p class="hero__lead">
-            Touch anywhere to snap. You pick what to keep.
-          </p>
+          <figure class="glance">
+            <div class="glance__photo">
+              <img src="assets/hero/photo-3.webp" alt="A photo of a mother sitting on a picnic blanket and blowing dandelion seeds toward the camera. The small window in the bottom-right shows the smiling boy taking it" width="600" height="800" fetchpriority="high">
+              <span class="glance__tag glance__tag--scene">What they saw</span>
+              <span class="glance__tag glance__tag--face">Their face</span>
+            </div>
+            <figcaption class="glance__note">Sample image</figcaption>
+          </figure>
           <div class="hero__actions">
             <div class="badges">
               <a class="badge" data-store="google_play" data-position="hero" href="https://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dpashacchi-site%26utm_medium%3Dwebsite%26utm_campaign%3Dlanding%26utm_content%3Den-hero">
@@ -221,110 +222,47 @@
                 <img src="assets/app-store-badge-en.svg" alt="Download on the App Store" width="120" height="40">
               </a>
             </div>
-            <p class="hero__note">Free to use · <wbr>No ads · <wbr>Photos stay on your phone</p>
           </div>
         </div>
       </div>
-      <figure class="hero-photos" data-hero-photos>
-        <div class="hero-photos__stage">
-          <div class="hero-photos__viewport">
-            <div class="hero-photos__track">
-              <img src="assets/hero/photo-1.webp" alt="A photo of a ladybug on a mother's fingertip, taken on the grass. The small window in the bottom-right shows the smiling girl taking it" width="600" height="800" fetchpriority="high">
-              <img src="assets/hero/photo-2.webp" alt="A photo of a ginger cat curled up asleep in a father's crossed legs. The small window in the bottom-right shows the boy taking it" width="600" height="800" decoding="async">
-              <img src="assets/hero/photo-3.webp" alt="A photo of a mother sitting on a picnic blanket and blowing dandelion seeds toward the camera. The small window in the bottom-right shows the smiling boy taking it" width="600" height="800" decoding="async">
-              <img src="assets/hero/photo-6.webp" alt="A photo of a father crouching on a ginkgo-lined path and hiding his face behind a big yellow ginkgo leaf. The small window in the bottom-right shows the boy taking it" width="600" height="800" decoding="async">
-              <img src="assets/hero/photo-4.webp" alt="A photo of a birthday cake held by a mother. The small window in the bottom-right shows the smiling girl taking it" width="600" height="800" decoding="async">
-              <img src="assets/hero/photo-8.webp" alt="A photo of a father crouching at the water's edge, holding out his open palm with small pink shells and a piece of sea glass. The small window in the bottom-right shows the boy in a straw hat taking it" width="600" height="800" decoding="async">
-              <img src="assets/hero/photo-5.webp" alt="A photo looking up at a mother blowing soap bubbles toward the camera against a blue sky. The small window in the bottom-right shows the laughing girl taking it" width="600" height="800" decoding="async">
-              <img src="assets/hero/photo-7.webp" alt="A photo of a mother cooking a heart-shaped pancake in a frying pan, looking down at it with a smile. The small window in the bottom-right shows the girl taking it, laughing with flour on her nose" width="600" height="800" decoding="async">
-            </div>
-          </div>
-          <button class="hero-photos__pause" type="button" aria-pressed="false" aria-label="Pause the photos" data-label-pause="Pause the photos" data-label-play="Play the photos" hidden><svg class="hero-photos__icon hero-photos__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="hero-photos__icon hero-photos__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-        </div>
-        <figcaption class="wrap">
-          <span class="hero-photos__caption">The small window in the corner is your child's face</span>
-          <span class="hero-photos__note">Sample images. Capturing your child's face works on supported phones only</span>
-        </figcaption>
-      </figure>
     </section>
 
-    <section class="section section--mustard" id="face">
-      <div class="wrap">
-        <div class="section__head">
-          <span class="section__label">Their face, too</span>
-          <h2>What they saw, and their face, in one photo.</h2>
-        </div>
-        <figure class="face">
-          <div class="face__photo">
-            <img src="assets/hero/photo-3.webp" alt="A photo of a mother blowing dandelion seeds. The small window in the bottom-right shows the smiling boy taking it" width="600" height="800" loading="lazy">
-            <span class="face__pin face__pin--scene" aria-hidden="true">1</span>
-            <span class="face__pin face__pin--face" aria-hidden="true">2</span>
-          </div>
-          <ol class="face__legend">
-            <li><span class="face__num" aria-hidden="true">1</span><span><strong>Back camera</strong>What your child saw</span></li>
-            <li><span class="face__num" aria-hidden="true">2</span><span><strong>Front camera</strong>Your child's face as they shoot</span></li>
-          </ol>
-          <figcaption class="face__note">Sample image.</figcaption>
-        </figure>
-      </div>
-    </section>
     <section class="section" id="why">
       <div class="wrap">
         <div class="section__head">
-          <span class="section__label">The problem</span>
-          <h2>Handing over your phone<br>means cleaning up after.</h2>
+          <span class="section__label">Pashacchi is</span>
+          <h2>A camera that feels right<br>for both child and parent.</h2>
         </div>
-        <ul class="pairs">
-          <li class="pair">
-            <div class="pair__before">
-              <span class="pair__tag">Before</span>
-              <p>Your photo library fills up with pitch-black and blurry shots.</p>
-            </div>
-            <div class="pair__after">
-              <span class="pair__tag">Pashacchi</span>
-              <p>New photos wait inside the app. Only the ones you pick reach your photo app.</p>
-            </div>
-          </li>
-          <li class="pair">
-            <div class="pair__before">
-              <span class="pair__tag">Before</span>
-              <p>You look over and they've opened another app or changed a setting.</p>
-            </div>
-            <div class="pair__after">
-              <span class="pair__tag">Pashacchi</span>
-              <p>You can lock the phone to the camera while they shoot. Only someone who can answer a multiplication question gets out.</p>
-            </div>
-          </li>
-          <li class="pair">
-            <div class="pair__before">
-              <span class="pair__tag">Before</span>
-              <p>They can't find the shutter button, miss the shot, and lose interest.</p>
-            </div>
-            <div class="pair__after">
-              <span class="pair__tag">Pashacchi</span>
-              <p>Touch anywhere on the screen to shoot. Every shot bursts with stars and hearts.</p>
-            </div>
-          </li>
-        </ul>
+        <div class="match">
+          <div class="match__group">
+            <h3 class="match__who">For your child</h3>
+            <ul class="match__list">
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3.4"/></svg></span><p class="match__text">Touch anywhere on the screen to shoot</p></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7-5.1-2.9-5.1 2.9 1.1-5.7-4.3-4 5.8-.7z"/></svg></span><p class="match__text">Stars and hearts burst with every shot</p></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M4.5 15.5V7a2.5 2.5 0 012.5-2.5h8.5"/></svg></span><p class="match__text">As many photos as they like</p></li>
+            </ul>
+          </div>
+          <div class="match__group">
+            <h3 class="match__who">For you</h3>
+            <ul class="match__list">
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg></span><p class="match__text">Lock the phone to the camera while they shoot</p></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><p class="match__text">Keep only the photos you pick</p></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M14 17.5l2.2 2.2L21 15"/></svg></span><p class="match__text">Failed shots are set aside for you</p></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
-
     <section class="section section--sage" id="how">
       <div class="wrap">
         <div class="section__head">
           <span class="section__label">How it works</span>
-          <h2>Hand it over. Pick. Keep.</h2>
+          <h2>Shoot. Pick. Keep.</h2>
         </div>
-        <figure class="video" data-youtube="lQlp-GtzjRI" data-title="Pashacchi in 23 seconds">
-          <img src="assets/ogp-en.png" alt="" width="1024" height="500" loading="lazy">
-          <button type="button" aria-label="Play the 23-second video">
-            <span class="video__cta"><span class="video__icon" aria-hidden="true"></span><span>Watch the 23-second video</span></span>
-          </button>
-        </figure>
         <ol class="steps">
           <li class="step">
             <span class="step__num">1</span>
-            <h3>Hand it to your child</h3>
+            <h3>Your child shoots</h3>
             <p>Tap "Start camera" and pass the phone. That's it.</p>
             <div class="phone"><img src="assets/en/screen-01.webp" alt="" width="540" height="1000" loading="lazy"></div>
           </li>
@@ -336,80 +274,11 @@
           </li>
           <li class="step">
             <span class="step__num">3</span>
-            <h3>Keep them in your photo app</h3>
+            <h3>Keep in your photo app</h3>
             <p>Only the photos you picked go to your usual photo app. The rest are deleted.</p>
             <div class="phone"><img src="assets/en/screen-06.webp" alt="" width="540" height="1000" loading="lazy"></div>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <section class="section section--coral" id="voices">
-      <div class="wrap">
-        <div class="section__head">
-          <span class="section__label">From families using it</span>
-          <h2>What happened<br>after handing it over.</h2>
-        </div>
-        <div class="voices">
-          <figure class="voice">
-            <figcaption class="voice__head">
-              <a class="voice__link" href="https://x.com/futabooo/status/2121200458287231112" rel="noopener" aria-label="Open the post by futabooo on X">
-                <img class="voice__avatar" src="assets/voices/futabooo.png" alt="" width="44" height="44" loading="lazy">
-                <span class="voice__id"><span class="voice__name">futabooo</span><span class="voice__handle">@futabooo</span></span>
-                <svg class="voice__x" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              </a>
-              <p class="voice__who">Dad of a five-year-old daughter</p>
-            </figcaption>
-            <blockquote class="voice__quote">
-              <p>The battery in my daughter's toy camera died and she looked so sad, so I handed her this. She had a blast, and when it was time to keep the photos, I picked them together with her, which was fun for me too. &ldquo;Ooh, this one's nice!&rdquo; we kept saying.</p>
-              <p>What a lovely app!</p>
-            </blockquote>
-          <p class="voice__note">Translated from Japanese</p>
-          </figure>
-          <figure class="voice">
-            <figcaption class="voice__head">
-              <a class="voice__link" data-store="google_play" data-position="voice" href="https://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dpashacchi-site%26utm_medium%3Dwebsite%26utm_campaign%3Dlanding%26utm_content%3Den-voice" rel="noopener" aria-label="Open the reviews of Pashacchi on Google Play">
-                <span class="voice__initial" aria-hidden="true">Y</span>
-                <span class="voice__id"><span class="voice__name">Yoshiaki &ldquo;Yoshi&rdquo;</span></span>
-                <span class="voice__source">Google Play</span>
-              </a>
-              <p class="voice__who">Dad of a one-year-old daughter</p>
-            </figcaption>
-            <blockquote class="voice__quote">
-              <p>It's adorable that the child's expression while taking the photo is saved along with it. The stress of having piles of similar photos saved is gone, too!</p>
-            </blockquote>
-          <p class="voice__note">Translated from Japanese</p>
-          </figure>
-          <figure class="voice">
-            <figcaption class="voice__head">
-              <a class="voice__link" data-store="app_store" data-position="voice" href="https://apps.apple.com/app/id6825766253?pt=120353633&amp;ct=en-voice&amp;mt=8" rel="noopener" aria-label="Open the reviews of Pashacchi on the App Store">
-                <span class="voice__initial" lang="ja" aria-hidden="true">達</span>
-                <span class="voice__id"><span class="voice__name" lang="ja">達の落とし子</span></span>
-                <span class="voice__source">App Store</span>
-              </a>
-              <p class="voice__who">Dad of a five-year-old son</p>
-            </figcaption>
-            <blockquote class="voice__quote">
-              <p class="voice__title">An app that is kind to both kids and grown-ups</p>
-              <p>I think it is a great app that neatly balances a child's wish to take photos with a grown-up's wish to keep only the ones that turned out well!</p>
-            </blockquote>
-          <p class="voice__note">Translated from Japanese</p>
-          </figure>
-          <figure class="voice">
-            <figcaption class="voice__head">
-              <a class="voice__link" data-store="google_play" data-position="voice" href="https://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dpashacchi-site%26utm_medium%3Dwebsite%26utm_campaign%3Dlanding%26utm_content%3Den-voice" rel="noopener" aria-label="Open the reviews of Pashacchi on Google Play">
-                <img class="voice__avatar" src="assets/voices/demupa.png" alt="" width="44" height="44" loading="lazy">
-                <span class="voice__id"><span class="voice__name" lang="ja">でむぱ。</span></span>
-                <span class="voice__source">Google Play</span>
-              </a>
-              <p class="voice__who">Dad of a three-year-old son</p>
-            </figcaption>
-            <blockquote class="voice__quote">
-              <p>Whenever I handed my child the phone camera, a stray tap would jump to the home screen or another app, and taking photos never went well. I was also scared of what else might get tapped by mistake, but he was so interested that I couldn't just refuse to lend it&hellip; that was my worry. With this app, even a three-year-old can take photos without getting lost, and there is no fear of switching to another app by mistake, so I can hand it to my child with peace of mind 📸 Unlocking is just easy enough for a grown-up, which is exactly right! No need to find a shutter button either: a touch anywhere on the screen works, so our little cameraman is becoming a photographer without getting lost, too!</p>
-            </blockquote>
-          <p class="voice__note">Translated from Japanese</p>
-          </figure>
-        </div>
       </div>
     </section>
 
@@ -419,45 +288,16 @@
           <span class="section__label">Features</span>
           <h2>What else it does.</h2>
         </div>
-        <ul class="features">
-          <li class="feature feature--sky">
-            <div>
-              <span class="feature__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/></svg>
-              </span>
-              <h3>Pick one big photo at a time</h3>
-              <p>Tap "Keep" or "Don't keep" to move to the next photo. Zoom in to check for blur.</p>
-            </div>
-            <div class="phone"><img src="assets/en/screen-04.webp" alt="A cat photo shown full screen, with Keep and Don't keep buttons and a strip of photos below" width="540" height="1212" loading="lazy"></div>
-          </li>
-          <li class="feature feature--text feature--sage">
-            <div>
-              <span class="feature__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M14 17.5l2.2 2.2L21 15"/></svg>
-              </span>
-              <h3>Failed shots are set aside</h3>
-              <p>Very dark or nearly blank photos go to the bottom of the list. Nothing is deleted without you.</p>
-            </div>
-          </li>
-          <li class="feature feature--text feature--coral">
-            <div>
-              <span class="feature__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6-6v3.5c6 0 9 2.5 10 8-2.5-3-5.5-4-10-4V17z"/></svg>
-              </span>
-              <h3>Send to FamilyAlbum in one go</h3>
-              <p>Hand your saved photos straight to the FamilyAlbum app.</p>
-            </div>
-          </li>
-          <li class="feature feature--text feature--mustard">
-            <div>
-              <span class="feature__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>
-              </span>
-              <h3>A reminder to pick</h3>
-              <p>If photos are still waiting, you get a reminder after 1 day and after 7 days. Nothing more.</p>
-            </div>
-          </li>
-        </ul>
+        <div class="match__group match__group--plain">
+            <ul class="match__list">
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6-6v3.5c6 0 9 2.5 10 8-2.5-3-5.5-4-10-4V17z"/></svg></span><div><p class="match__text">Send to FamilyAlbum in one go</p></div></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg></span><div><p class="match__text">Get a reminder to pick</p></div></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="11" height="14" rx="2"/><rect x="13" y="9" width="7.5" height="10" rx="2"/></svg></span><div><p class="match__text">Keep the view and the face as separate photos, too</p></div></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11h5M11 8.5v5"/></svg></span><div><p class="match__text">Pick one big photo at a time</p></div></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/></svg></span><div><p class="match__text">Choose how quickly it shoots again</p></div></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3b36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM16 9.5l4.5 5M20.5 9.5l-4.5 5"/></svg></span><div><p class="match__text">Turn off the shutter sound</p><p class="match__sub">Android only</p></div></li>
+            </ul>
+          </div>
       </div>
     </section>
 
@@ -467,114 +307,16 @@
           <span class="section__label">Privacy</span>
           <h2>Family photos<br>stay on your phone.</h2>
         </div>
-        <ul class="trust">
-          <li class="trust__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#b85a49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a16 16 0 0120 0M5.5 12a11 11 0 0113 0M9 15.5a5.5 5.5 0 016 0"/><circle cx="12" cy="19" r="1" fill="#b85a49"/><path d="M3 3l18 18"/></svg>
-            <div>
-              <h3>Never goes online</h3>
-              <p>The app cannot connect to the internet, so your photos and what you do in the app never leave your phone.</p>
-            </div>
-          </li>
-          <li class="trust__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#b85a49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 3l18 18"/><path d="M8 15l2-5 2 5M8.7 13.5h2.6"/></svg>
-            <div>
-              <h3>No ads</h3>
-              <p>No ads and no outside links on the screens your child touches.</p>
-            </div>
-          </li>
-          <li class="trust__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#b85a49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0112 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2"/><path d="M3 3l18 18"/></svg>
-            <div>
-              <h3>No location in photos</h3>
-              <p>Share a photo to FamilyAlbum or social media and your home or park stays private.</p>
-            </div>
-          </li>
-          <li class="trust__item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#b85a49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-            <div>
-              <h3>Only camera and notifications</h3>
-              <p>The app does not use your other photos, contacts or microphone.</p>
-              <p class="trust__note">On iPhone, it also uses "Add Photos Only" to save the photos you pick.</p>
-            </div>
-          </li>
-        </ul>
-        <p class="trust__link"><a href="privacy/">Privacy policy</a></p>
-      </div>
-    </section>
-
-    <section class="section" id="story">
-      <div class="wrap">
-        <div class="section__head">
-          <span class="section__label">Why it was made</span>
-          <h2>A camera that feels right<br>for both child and parent.</h2>
-        </div>
-        <article class="story">
-          <p class="story__who">Dad of a two-year-old daughter<span class="story__note">Creator of Pashacchi</span></p>
-          <div class="story__body">
-            <h3>How it started</h3>
-            <p>When my daughter was two and a half, she started saying &ldquo;I want to take one too! Can I have it?&rdquo; whenever I took photos with my phone. I looked at toy cameras, but I kept seeing reviews unhappy with the picture quality. So I handed her my own phone, and ran into plenty of trouble that had nothing to do with taking photos. That is when I decided to build a camera I could hand to a small child.</p>
-            <h3>What I care about</h3>
-            <p>Both the child and the parent use this app. For the child, I care that they can shoot on their own and keep enjoying it. For the parent, I care that they can hand the phone over without worry and keep the moments they want without extra work.</p>
-            <h3>What I want to say</h3>
-            <p>Since we started using Pashacchi, my daughter and I go out together more often. The time we get to spend with our children, and the time we have to capture the moments that matter, does not last long. Look back at the photos with your child, let them be a reason to go out together, and capture this moment while it is here.</p>
+        <div class="match__group match__group--plain">
+            <ul class="match__list">
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#b85a49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a16 16 0 0120 0M5.5 12a11 11 0 0113 0M9 15.5a5.5 5.5 0 016 0"/><circle cx="12" cy="19" r="1" fill="#b85a49"/><path d="M3 3l18 18"/></svg></span><div><p class="match__text">Never goes online</p></div></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#b85a49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 3l18 18"/><path d="M8 15l2-5 2 5M8.7 13.5h2.6"/></svg></span><div><p class="match__text">No ads</p></div></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#b85a49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-6.2-6-11a6 6 0 0112 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2"/><path d="M3 3l18 18"/></svg></span><div><p class="match__text">No location in photos</p></div></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#b85a49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5M4 4l16 16"/></svg></span><div><p class="match__text">No account needed</p></div></li>
+              <li class="match__row"><span class="match__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#b85a49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><p class="match__text">Only camera and notifications</p><p class="match__sub">On iPhone, it also uses "Add Photos Only" to save the photos you pick.</p></div></li>
+            </ul>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section section--coral" id="compare">
-      <div class="wrap">
-        <div class="section__head">
-          <span class="section__label">Compared with a toy camera</span>
-          <h2>Before you buy one,<br>try your phone.</h2>
-        </div>
-        <table class="compare">
-          <thead>
-            <tr>
-              <th scope="col"><span class="sr-only">What we compare</span></th>
-              <th scope="col">Toy kids' camera</th>
-              <th scope="col" class="compare__us">Your phone with Pashacchi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Price</th>
-              <td data-label="Toy camera">The price of the camera</td>
-              <td data-label="With Pashacchi" class="compare__us">Free. Pay once to lift the save limit</td>
-            </tr>
-            <tr>
-              <th scope="row">What you need</th>
-              <td data-label="Toy camera">The camera and an SD card</td>
-              <td data-label="With Pashacchi" class="compare__us">Just the phone you already have</td>
-            </tr>
-            <tr>
-              <th scope="row">On outings</th>
-              <td data-label="Toy camera">One more thing to carry</td>
-              <td data-label="With Pashacchi" class="compare__us">Nothing extra</td>
-            </tr>
-            <tr>
-              <th scope="row">Getting the photos</th>
-              <td data-label="Toy camera">Copy them off the SD card</td>
-              <td data-label="With Pashacchi" class="compare__us">The ones you keep go to your photo app, and to FamilyAlbum in one go</td>
-            </tr>
-            <tr>
-              <th scope="row">Picture quality</th>
-              <td data-label="Toy camera">Varies by model</td>
-              <td data-label="With Pashacchi" class="compare__us">Your phone's own camera</td>
-            </tr>
-            <tr>
-              <th scope="row">When it's outgrown</th>
-              <td data-label="Toy camera">The camera stays in a drawer</td>
-              <td data-label="With Pashacchi" class="compare__us">Just uninstall</td>
-            </tr>
-            <tr>
-              <th scope="row">"My own camera" feeling</th>
-              <td data-label="Toy camera">Yes</td>
-              <td data-label="With Pashacchi" class="compare__us">No</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="compare__note">Which one fits depends on your family. Not sure yet? Read <a href="guide/toy-camera-or-phone/">Is a kids' camera worth it? Toy camera or your phone</a> first.</p>
+        <p class="trust__link"><a href="privacy/">Privacy policy</a></p>
       </div>
     </section>
 
@@ -586,25 +328,155 @@
         </div>
         <div class="plans">
           <div class="plan">
-            <p class="plan__name">Free</p>
+            <p class="plan__name">Keep 20 photos a month</p>
             <p class="plan__price">$0</p>
-            <ul>
-              <li>Shoot, pick and delete as many photos as you like</li>
-              <li>Save up to 20 photos a month to your photo app</li>
-              <li>Past 20, photos aren't saved and the app lets you know</li>
-            </ul>
           </div>
           <div class="plan plan--paid">
-            <p class="plan__name">Remove the save limit</p>
+            <p class="plan__name">Keep as many as you like</p>
             <p class="plan__price">One-time</p>
-            <p class="plan__sub">Pay once. No subscription. Price shown in the store</p>
-            <ul>
-              <li>Save as many photos as you like</li>
-              <li>Everything else as in Free</li>
-              <li>Carries over to a new phone</li>
-            </ul>
+            <p class="plan__sub">Price shown in the store</p>
           </div>
         </div>
+        <p class="plans__note">Shooting is unlimited either way</p>
+      </div>
+    </section>
+
+    <section class="section section--coral" id="voices">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__label">From families using it</span>
+          <h2>What happened<br>after handing it over.</h2>
+        </div>
+        <div class="voices-band" data-voices>
+          <div class="voices-band__viewport">
+            <div class="voices voices-band__track">
+          <figure class="voice">
+            <figcaption class="voice__head">
+              <a class="voice__link" href="https://x.com/futabooo/status/2121200458287231112" rel="noopener" aria-label="Open the post by futabooo on X">
+                <img class="voice__avatar" src="assets/voices/futabooo.png" alt="" width="44" height="44" loading="lazy">
+                <span class="voice__id"><span class="voice__name">futabooo</span><span class="voice__handle">@futabooo</span></span>
+                <svg class="voice__x" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <p class="voice__who">Dad of a five-year-old daughter</p>
+              <p class="voice__note">Translated from Japanese</p>
+            </figcaption>
+            <blockquote class="voice__quote">
+              <p>The battery in my daughter's toy camera died and she looked so sad, so I handed her this. She had a blast, and when it was time to keep the photos, I picked them together with her, which was fun for me too. &ldquo;Ooh, this one's nice!&rdquo; we kept saying.</p>
+              <p>What a lovely app!</p>
+            </blockquote>
+            <button class="voice__more" type="button" data-more aria-expanded="false" aria-label="Read more" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="voice__close" type="button" data-close aria-label="Close" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </figure>
+          <figure class="voice">
+            <figcaption class="voice__head">
+              <a class="voice__link" data-store="google_play" data-position="voice" href="https://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dpashacchi-site%26utm_medium%3Dwebsite%26utm_campaign%3Dlanding%26utm_content%3Den-voice" rel="noopener" aria-label="Open the reviews of Pashacchi on Google Play">
+                <span class="voice__initial" aria-hidden="true">Y</span>
+                <span class="voice__id"><span class="voice__name">Yoshiaki &ldquo;Yoshi&rdquo;</span></span>
+                <span class="voice__source">Google Play</span>
+              </a>
+              <p class="voice__who">Dad of a one-year-old daughter</p>
+              <p class="voice__note">Translated from Japanese</p>
+            </figcaption>
+            <blockquote class="voice__quote">
+              <p>It's adorable that the child's expression while taking the photo is saved along with it. The stress of having piles of similar photos saved is gone, too!</p>
+            </blockquote>
+            <button class="voice__more" type="button" data-more aria-expanded="false" aria-label="Read more" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="voice__close" type="button" data-close aria-label="Close" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </figure>
+          <figure class="voice">
+            <figcaption class="voice__head">
+              <a class="voice__link" data-store="app_store" data-position="voice" href="https://apps.apple.com/app/id6825766253?pt=120353633&amp;ct=en-voice&amp;mt=8" rel="noopener" aria-label="Open the reviews of Pashacchi on the App Store">
+                <span class="voice__initial" lang="ja" aria-hidden="true">達</span>
+                <span class="voice__id"><span class="voice__name" lang="ja">達の落とし子</span></span>
+                <span class="voice__source">App Store</span>
+              </a>
+              <p class="voice__who">Dad of a five-year-old son</p>
+              <p class="voice__note">Translated from Japanese</p>
+            </figcaption>
+            <blockquote class="voice__quote">
+              <p class="voice__title">An app that is kind to both kids and grown-ups</p>
+              <p>I think it is a great app that neatly balances a child's wish to take photos with a grown-up's wish to keep only the ones that turned out well!</p>
+            </blockquote>
+            <button class="voice__more" type="button" data-more aria-expanded="false" aria-label="Read more" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="voice__close" type="button" data-close aria-label="Close" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </figure>
+          <figure class="voice">
+            <figcaption class="voice__head">
+              <a class="voice__link" data-store="google_play" data-position="voice" href="https://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dpashacchi-site%26utm_medium%3Dwebsite%26utm_campaign%3Dlanding%26utm_content%3Den-voice" rel="noopener" aria-label="Open the reviews of Pashacchi on Google Play">
+                <img class="voice__avatar" src="assets/voices/demupa.png" alt="" width="44" height="44" loading="lazy">
+                <span class="voice__id"><span class="voice__name" lang="ja">でむぱ。</span></span>
+                <span class="voice__source">Google Play</span>
+              </a>
+              <p class="voice__who">Dad of a three-year-old son</p>
+              <p class="voice__note">Translated from Japanese</p>
+            </figcaption>
+            <blockquote class="voice__quote">
+              <p>Whenever I handed my child the phone camera, a stray tap would jump to the home screen or another app, and taking photos never went well. I was also scared of what else might get tapped by mistake, but he was so interested that I couldn't just refuse to lend it&hellip; that was my worry. With this app, even a three-year-old can take photos without getting lost, and there is no fear of switching to another app by mistake, so I can hand it to my child with peace of mind 📸 Unlocking is just easy enough for a grown-up, which is exactly right! No need to find a shutter button either: a touch anywhere on the screen works, so our little cameraman is becoming a photographer without getting lost, too!</p>
+            </blockquote>
+            <button class="voice__more" type="button" data-more aria-expanded="false" aria-label="Read more" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button class="voice__close" type="button" data-close aria-label="Close" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </figure>
+        </div>
+          </div>
+        </div>
+      
+        <p class="story-open"><button type="button" data-story-open aria-haspopup="dialog">Read why Pashacchi was made</button></p>
+      </div>
+    </section>
+
+
+    <section class="section" id="compare">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="section__label">Compared with a toy camera</span>
+          <h2>Try it before you buy one.</h2>
+        </div>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">What we compare</span></th>
+              <th scope="col">Toy camera</th>
+              <th scope="col" class="compare__us">Pashacchi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Price</th>
+              <td data-label="Toy camera">The price of the camera</td>
+              <td data-label="Pashacchi" class="compare__us">Free to start</td>
+            </tr>
+            <tr>
+              <th scope="row">What you need</th>
+              <td data-label="Toy camera">The camera and an SD card</td>
+              <td data-label="Pashacchi" class="compare__us">Just your phone</td>
+            </tr>
+            <tr>
+              <th scope="row">To carry</th>
+              <td data-label="Toy camera">One more thing</td>
+              <td data-label="Pashacchi" class="compare__us">Nothing extra</td>
+            </tr>
+            <tr>
+              <th scope="row">Getting the photos</th>
+              <td data-label="Toy camera">Copy them off the SD card</td>
+              <td data-label="Pashacchi" class="compare__us">Straight to your photo app</td>
+            </tr>
+            <tr>
+              <th scope="row">Picture quality</th>
+              <td data-label="Toy camera">Varies by model</td>
+              <td data-label="Pashacchi" class="compare__us">Same as your phone</td>
+            </tr>
+            <tr>
+              <th scope="row">Getting rid of it</th>
+              <td data-label="Toy camera">Follow local disposal rules</td>
+              <td data-label="Pashacchi" class="compare__us">Just delete the app</td>
+            </tr>
+            <tr>
+              <th scope="row">A camera of their own</th>
+              <td data-label="Toy camera">Yes</td>
+              <td data-label="Pashacchi" class="compare__us">They borrow yours</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -631,6 +503,10 @@
             <p>Not without holding the small button in the top-right corner for 3 seconds and answering a multiplication question. A swipe up from the bottom can still leave the app, though, so set up your phone before handing it over (app pinning on Android, Guided Access on iPhone). The full steps are in <a href="guide/lock-to-camera/">Lock your phone to the camera for your child: app pinning and Guided Access</a>.</p>
           </details>
           <details>
+            <summary>Are failed shots deleted on their own?</summary>
+            <p>No. Nothing is deleted without you. Very dark or nearly blank photos are gathered at the bottom of the list.</p>
+          </details>
+          <details>
             <summary>Where are the photos saved?</summary>
             <p>Before picking, only inside the app. Photos you keep are saved to your usual photo app, so they show up in backups such as Google Photos and iCloud Photos. The rest are deleted.</p>
           </details>
@@ -640,7 +516,7 @@
           </details>
           <details>
             <summary>Will my phone run out of space?</summary>
-            <p>There is no limit on how many photos can be taken. When free space runs low, the app stops shooting and takes you to the picking screen.</p>
+            <p>There is no limit on how many photos can be taken. When free space runs low, the app stops shooting and takes you to the picking screen. For a camera roll that is already full, see <a href="guide/camera-roll-cleanup/">Your child filled your camera roll: how to clean up and prevent it</a>.</p>
           </details>
           <details>
             <summary>Can I turn off the shutter sound?</summary>
@@ -651,59 +527,6 @@
             <p>No. Without it, the "Send to FamilyAlbum" button ("Share" on iPhone) simply doesn't appear.</p>
           </details>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="guides">
-      <div class="wrap">
-        <div class="section__head">
-          <span class="section__label">Guides</span>
-          <h2>Worth a read<br>before you hand it over.</h2>
-        </div>
-        <ul class="guide-cards">
-          <li>
-            <a class="guide-card" href="guide/toy-camera-or-phone/">
-              <h3>Is a kids' camera worth it? Toy camera or your phone</h3>
-              <span class="guide-card__time">3 min read</span>
-            </a>
-          </li>
-          <li>
-            <a class="guide-card" href="guide/lock-to-camera/">
-              <h3>Lock your phone to the camera for your child: app pinning and Guided Access</h3>
-              <span class="guide-card__time">3 min read</span>
-            </a>
-          </li>
-          <li>
-            <a class="guide-card" href="guide/old-phone/">
-              <h3>Turn an old phone into a kids' camera</h3>
-              <span class="guide-card__time">4 min read</span>
-            </a>
-          </li>
-          <li>
-            <a class="guide-card" href="guide/camera-roll-cleanup/">
-              <h3>Your child filled your camera roll: how to clean up and prevent it</h3>
-              <span class="guide-card__time">3 min read</span>
-            </a>
-          </li>
-          <li>
-            <a class="guide-card" href="guide/what-age-camera/">
-              <h3>What age can a child use a camera? Tips for ages 2 and 3</h3>
-              <span class="guide-card__time">2 min read</span>
-            </a>
-          </li>
-          <li>
-            <a class="guide-card" href="guide/kawasui/">
-              <h3>Kawasui aquarium with a 2-year-old: one beloved owl, 400 photos</h3>
-              <span class="guide-card__time">6 min read</span>
-            </a>
-          </li>
-          <li>
-            <a class="guide-card" href="guide/ueno-zoo/">
-              <h3>Ueno Zoo with kids in winter: our day with a 2-year-old and a stroller</h3>
-              <span class="guide-card__time">6 min read</span>
-            </a>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -726,6 +549,7 @@
   <footer class="footer">
     <div class="wrap">
       <ul class="footer__links">
+        <li><a href="guide/">Guides</a></li>
         <li><a href="privacy/">Privacy policy</a></li>
         <li><a href="privacy/#cookies" data-cookie-settings>Cookie settings</a></li>
         <li><a href="mailto:contact@pashacchi.com">Contact</a></li>
@@ -741,18 +565,20 @@
     <div class="float-cta__inner">
       <div class="float-cta__row">
         <a class="btn" data-os="android" hidden data-store="google_play" data-position="floating" href="https://play.google.com/store/apps/details?id=com.umechanhika.kidscamera&amp;referrer=utm_source%3Dpashacchi-site%26utm_medium%3Dwebsite%26utm_campaign%3Dlanding%26utm_content%3Den-floating">
-          <svg aria-hidden="true"><use href="#ic-play"/></svg>
-          <span><span class="btn__long">Get it on </span>Google&nbsp;Play</span>
+          Get it on Google&nbsp;Play
         </a>
         <a class="btn" data-os="ios" hidden data-store="app_store" data-position="floating" href="https://apps.apple.com/app/id6825766253?pt=120353633&amp;ct=en-floating&amp;mt=8">
-          <span><span class="btn__long">Download on the </span>App&nbsp;Store</span>
+          Download on the App&nbsp;Store
         </a>
         <a class="btn" data-os="other" href="#download">
           Download
         </a>
-        <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </div>
-      <p class="float-cta__note">Free to use · <wbr>No ads · <wbr>Photos stay on your phone</p>
+      <ul class="float-cta__points">
+        <li><strong>Free to use</strong></li>
+        <li><strong>No ads</strong></li>
+        <li><strong>No account</strong></li>
+      </ul>
     </div>
   </div>
   <dialog class="menu" id="menu" aria-label="Menu">
@@ -762,21 +588,42 @@
         <button class="menu-btn" type="button" data-menu-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <ul>
-        <li><a href="#why">The problem</a></li>
+        <li><a href="#why">About</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#trust">Privacy</a></li>
         <li><a href="#price">Pricing</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#guides">Guides</a></li>
+        <li><a href="guide/">Guides</a></li>
       </ul>
       <ul class="menu__sub">
         <li><a href="press/">Media &amp; press</a></li>
       </ul>
     </div>
   </dialog>
+  <dialog class="story-dialog" data-story aria-labelledby="story-title">
+    <div class="story-dialog__inner">
+      <span class="section__label">Why it was made</span>
+      <h2 id="story-title">I wanted a camera<br>I could hand to a small child.</h2>
+      <article class="story">
+          <p class="story__who">Dad of a two-year-old daughter<span class="story__note">Creator of Pashacchi</span></p>
+          <div class="story__body">
+            <h3>How it started</h3>
+            <p>When my daughter was two and a half, she started saying &ldquo;I want to take one too! Can I have it?&rdquo; whenever I took photos with my phone. I looked at toy cameras, but I kept seeing reviews unhappy with the picture quality. So I handed her my own phone, and ran into plenty of trouble that had nothing to do with taking photos. That is when I decided to build a camera I could hand to a small child.</p>
+            <h3>What I care about</h3>
+            <p>Both the child and the parent use this app. For the child, I care that they can shoot on their own and keep enjoying it. For the parent, I care that they can hand the phone over without worry and keep the moments they want without extra work.</p>
+            <h3>What I want to say</h3>
+            <p>The time we get to spend with our children, and the time we have to capture the moments that matter, does not last long. Look back at the photos with your child, let them be a reason to go out together, and capture this moment while it is here.</p>
+          </div>
+        </article>
+      <button class="btn story-dialog__close" type="button" data-story-close>Close</button>
+    </div>
+  </dialog>
+
   <script src="store-switch.js"></script>
-  <script src="hero-photos.js"></script>
+  <script src="voices.js"></script>
+  <script src="cta-shine.js" defer></script>
+  <script src="story.js"></script>
   <script src="menu.js"></script>
 
 </body>
