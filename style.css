@@ -1902,8 +1902,13 @@ html:has(dialog[open]) {
   text-align: left;
 }
 
+/* <button> なので、ブラウザが付ける枠・書体・カーソルを消して、リンクのボタン（.btn）と同じ見た目にする。
+   消さないと、灰色と黒の枠が付き、書体がスマホの既定のものになる */
 .story-dialog__close {
   margin-top: 20px;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 /* 特長と安心: 「パシャっちなら」と同じ、印と 1 行の並び。札は付けない */
