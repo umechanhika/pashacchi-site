@@ -1,6 +1,7 @@
 // アクセス解析（Google アナリティクス 4 と Microsoft Clarity）と Cookie の同意バナー。
 // ID はこのファイルだけで管理し、各ページは <script async src="analytics.js"> で読み込む。
 // ストアのボタン（data-store と data-position を付けた <a>）のクリックは GA の store_click イベントで送る。
+// 紹介された記事へのリンク（data-coverage と data-position を付けた <a>）のクリックは coverage_click イベントで送る。
 //
 // 同意の扱いは、訪問者が今いる地域で分ける。地域は geo.pashacchi.com に問い合わせる
 // （Cloudflare Worker。コードは cloudflare/geo/、仕組みは docs/site.md の「アクセス解析」）。
@@ -36,7 +37,20 @@ var pashacchiConsent = (function () {
     return body.country;
   }
 
+  // クリックされたリンクの属性から、GA に送るイベントを決める。送らないリンクは null。
+  // attr は属性名を渡すと値（無ければ null）を返す関数
+  function clickEvent(attr, lang) {
+    if (attr("data-store")) {
+      return { name: "store_click", params: { store: attr("data-store"), position: attr("data-position"), lang: lang } };
+    }
+    if (attr("data-coverage")) {
+      return { name: "coverage_click", params: { media: attr("data-coverage"), position: attr("data-position"), lang: lang } };
+    }
+    return null;
+  }
+
   return {
+    clickEvent: clickEvent,
     CONSENT_COUNTRIES: CONSENT_COUNTRIES,
     regionNeedsConsent: regionNeedsConsent,
     parseGeoResponse: parseGeoResponse
@@ -58,16 +72,13 @@ if (typeof module === "object" && module && module.exports) {
   var lang = document.documentElement.lang === "ja" ? "ja" : "en";
   var isProduction = location.hostname === "pashacchi.com";
 
-  // ストアのボタンのクリックを GA に送る。遷移は止めない。
+  // ストアのボタンと、紹介された記事へのリンクのクリックを GA に送る。遷移は止めない。
   // GA を読み込む前は gtag が無いので何も送らない。
   document.addEventListener("click", function (ev) {
-    var link = ev.target.closest("a[data-store]");
+    var link = ev.target.closest("a[data-store], a[data-coverage]");
     if (!link || typeof window.gtag !== "function") return;
-    window.gtag("event", "store_click", {
-      store: link.getAttribute("data-store"),
-      position: link.getAttribute("data-position"),
-      lang: lang
-    });
+    var event = pashacchiConsent.clickEvent(function (name) { return link.getAttribute(name); }, lang);
+    if (event) window.gtag("event", event.name, event.params);
   });
   var text = {
     en: {
