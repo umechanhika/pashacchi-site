@@ -6,8 +6,10 @@
      iPad はまだ対応していないので、App Store へ直接は送らない。
    HTML では 3 つのボタンのうち「ダウンロード」だけが見えている。
 
-   下端の帯は、冒頭のバッジ・ページ下のバッジ・フッターのどれも見えていない間だけ出す。
+   下端の帯は、冒頭のバッジが全部見えている間と、ページ下のバッジの節・フッターが少しでも見えている間は出さない。
    バッジが見えている間は同じ行き先が 2 つ並ぶだけになり、フッターでは文字を覆ってしまうため。
+   冒頭のバッジだけ「全部」で数えるのは、背の低い画面では最初の画面の下端にバッジの上の端だけが見え、
+   それで帯を隠すと、最初の画面に押せるボタンが 1 つも無くなるため。
    body の末尾で読み込む。 */
 (function () {
   'use strict';
@@ -19,20 +21,28 @@
   });
 
   var bar = document.querySelector('.float-cta');
-  var targets = ['.hero .badges', '#download', '.footer'].map(function (selector) {
-    var el = document.querySelector(selector);
-    if (!el) throw new Error('store-switch: ' + selector + ' が見つからない');
-    return el;
+  // whole: true は全部見えている間だけ、false は少しでも見えている間、帯を隠す
+  var targets = [
+    { selector: '.hero .badges', whole: true },
+    { selector: '#download', whole: false },
+    { selector: '.footer', whole: false }
+  ].map(function (target) {
+    var el = document.querySelector(target.selector);
+    if (!el) throw new Error('store-switch: ' + target.selector + ' が見つからない');
+    return { el: el, whole: target.whole };
   });
   if (!bar) throw new Error('store-switch: .float-cta が見つからない');
 
-  var visible = new Set();
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) visible.add(entry.target);
-      else visible.delete(entry.target);
-    });
-    bar.classList.toggle('is-shown', visible.size === 0);
-  });
-  targets.forEach(function (el) { observer.observe(el); });
+  var hiding = new Set();
+  function watch(target) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var hides = target.whole ? entry.intersectionRatio >= 1 : entry.isIntersecting;
+        if (hides) hiding.add(target.el);
+        else hiding.delete(target.el);
+      });
+      bar.classList.toggle('is-shown', hiding.size === 0);
+    }, { threshold: target.whole ? 1 : 0 }).observe(target.el);
+  }
+  targets.forEach(watch);
 })();
